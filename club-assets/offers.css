@@ -1,0 +1,115 @@
+.op {
+  --space: clamp(58px,8vw,122px);
+  --round: clamp(20px,2.4vw,36px);
+  --pad: clamp(22px,3.6vw,60px);
+  --ease: cubic-bezier(.18,.73,.22,1);
+}
+.op img { display:block; width:100%; height:100%; object-fit:cover }
+.op .crumb { margin:22px 0 36px }
+.op h1,.op h2,.op h3 { text-wrap:balance; line-height:1.05 }
+.op h2 { margin:0; font-size:clamp(36px,4.1vw,64px) }
+.op h3 { font-size:clamp(24px,2.1vw,33px); letter-spacing:-.04em }
+.op .highlight { margin-left:0 }
+.op .highlight:before { background:var(--t) }
+.op p:not(.crumb) { font-size:clamp(16px,1.2vw,19px); line-height:1.55; letter-spacing:-.012em }
+.op p a { text-decoration:underline; text-underline-offset:.2em }
+.op-link { display:inline-flex; align-items:center; gap:10px; font-weight:700; border-bottom:1px solid }
+.op-link:hover { border-bottom-width:2px; margin-bottom:-1px }
+.op-mark { display:block; width:25%; height:auto; aspect-ratio:1 }
+.op-intro { text-align:center; margin:0 auto clamp(36px,4vw,65px) }
+.op-intro h1 { font-size:clamp(31px,6.4vw,96px); margin:0 0 .43em }
+.op-intro .highlight:before { background:var(--lime) }
+.op-intro p { max-width:590px; margin:auto; text-wrap:balance }
+.op-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap) }
+.op-card {
+  --inset:clamp(20px,2.2vw,36px);
+  display:flex; flex-direction:column; align-items:flex-start;
+  background:var(--t); border-radius:var(--round); overflow:hidden;
+}
+.op-cover { width:100%; aspect-ratio:1.85; position:relative }
+.op-cover img { position:absolute; inset:0 }
+.c1 .op-cover img { object-position:center 52% }
+.op-cover .op-mark {
+  position:absolute; bottom:-25%; right:5%; width:23%;
+  background:var(--t); padding:4%; border-radius:50%;
+  box-shadow:0 0 0 7px var(--t);
+}
+.op-card h2 { font-size:clamp(29px,3.1vw,48px); max-width:8em; margin:var(--inset) var(--inset) 14px }
+.op-card p { margin:0 var(--inset) 30px }
+.op-card span { margin:auto var(--inset) var(--inset); display:flex; align-items:center; justify-content:space-between; align-self:stretch; font-weight:700 }
+.op-card .arrow { border:1px solid; padding:10px; width:48px; height:48px; border-radius:50% }
+.op-card:hover .arrow { color:white; background:var(--ink); border-color:var(--ink) }
+.op-hero { display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:6% }
+.op-hero h1 { margin:0; font-size:clamp(42px,5.65vw,88px) }
+.op-hero p { max-width:49ch; margin:30px 0 24px }
+.op-photo { position:relative; aspect-ratio:1.16 }
+.op-photo img { position:absolute; inset:0; border-radius:var(--round) }
+.op-photo .op-mark {
+  position:absolute; bottom:-2%; left:-2%; width:30%; padding:5%;
+  background:var(--t); border-radius:0 var(--round) 0 var(--round);
+  box-shadow:0 0 0 clamp(7px,1vw,15px) var(--paper);
+}
+.op.c1 .op-photo .op-mark { border-radius:50% }
+.op.c2 .op-photo .op-mark { border-radius:50% 50% 0 0 }
+.op-path,.op-questions { display:grid; grid-template-columns:40fr 54fr; gap:6%; align-items:start; margin:var(--space) auto }
+.op-path h2 { position:sticky; top:56px }
+.op-path ol { list-style:none; padding:0; margin:0 }
+.op-path li { display:flex; gap:clamp(14px,2vw,34px); padding:28px 0; border-bottom:1px solid #c9c9bf }
+.op-path li:first-child { padding-top:0 }
+.op-path li span { flex:none; display:grid; place-items:center; background:var(--t); width:46px; height:46px; border-radius:50%; font-weight:700 }
+.op-path li p { margin-top:12px; max-width:58ch }
+.op-story { display:grid; grid-template-columns:1fr 1.1fr; background:var(--ink); color:var(--paper); border-radius:var(--round); overflow:hidden }
+.op-story img { min-height:100%; height:0 }
+.op-story>div { padding:var(--pad) }
+.op-story h2 { font-size:clamp(30px,3vw,48px) }
+.op-story p { margin:20px 0 28px }
+.op-story .op-link { color:var(--t) }
+.op-questions details:first-child { border-top:1px solid #ccc }
+.op-questions p { max-width:60ch }
+.op-end {
+  isolation:isolate; position:relative; overflow:hidden;
+  text-align:center; padding:clamp(38px,5vw,78px) 20%;
+  border-radius:var(--round); background:var(--t);
+}
+.op-end .op-mark { position:absolute; right:-7%; bottom:-16%; width:27%; z-index:-1 }
+.op-end p { margin:20px auto 26px; max-width:48ch; text-wrap:balance }
+@media (prefers-reduced-motion:no-preference) {
+  .op-card,.op-card .op-mark,.op-card .arrow { transition:transform .65s var(--ease),background .4s,color .4s }
+  .op-card:hover { transform:translateY(-5px) }
+  .op-card:hover .op-mark { transform:rotate(20deg) }
+  .op-photo .op-mark { animation:op-settle .9s var(--ease) backwards }
+  @keyframes op-settle { from { transform:translateY(12px) rotate(-5deg) scale(.94) } }
+}
+@media (max-width:950px) {
+  .op-grid { grid-template-columns:1fr; gap:20px }
+  .op-card { display:grid; grid-template-columns:42% 1fr; grid-template-rows:auto 1fr auto }
+  .op-cover { grid-row:1 / 4; height:100%; aspect-ratio:auto }
+  .op-cover .op-mark { right:-3%; bottom:0; border-radius:50% 0 0 }
+  .op-card h2 { max-width:none }
+  .op-card p { margin-bottom:18px }
+  .op-photo { aspect-ratio:.89 }
+}
+@media (max-width:760px) {
+  .op .crumb { margin:16px 0 28px; font-size:13px }
+  .op-intro h1 { font-size:9.15vw; margin-bottom:25px }
+  .op-hero,.op-path,.op-story,.op-questions { grid-template-columns:1fr; gap:26px }
+  .op-hero h1 { font-size:clamp(35px,10.4vw,61px) }
+  .op-hero p { margin:22px 0 }
+  .op-photo { aspect-ratio:1.55 }
+  .op-photo .op-mark { width:23%; padding:4% }
+  .op-path h2 { position:static }
+  .op-path li span { width:34px; height:34px; font-size:14px }
+  .op-story { gap:0 }
+  .op-story img { height:auto; aspect-ratio:1.65 }
+  .op-end { padding:38px 18px 68px }
+  .op-end .op-mark { width:110px; bottom:-42px; right:-22px }
+  .op .btn { gap:10px; padding:14px 17px }
+}
+@media (max-width:570px) {
+  .op-card { display:flex }
+  .op-cover { height:auto; aspect-ratio:1.95 }
+  .op-cover .op-mark { width:20%; right:5%; bottom:-18%; border-radius:50% }
+  .op-card h2 { max-width:8em; font-size:34px }
+}
+
+.op-cover img[src$="action.webp"] { object-position:80% 16% }
