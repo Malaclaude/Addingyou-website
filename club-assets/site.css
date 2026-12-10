@@ -106,6 +106,7 @@ header {
   font-weight: 500;
 }
 .brand img {
+  height: auto;
   width: 54px;
   filter: brightness(0);
   margin-right: 8px;
@@ -1582,7 +1583,6 @@ blockquote strong {
     }
     @keyframes arrive {
       from {
-        opacity: 0.35;
         transform: translateY(24px);
       }
       to {
@@ -2151,7 +2151,6 @@ blockquote strong {
   }
   @keyframes rise {
     from {
-      opacity: 0.12;
       translate: 0 20px;
     }
     to {
