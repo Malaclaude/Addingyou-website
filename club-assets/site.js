@@ -1,3 +1,8 @@
+// Keep the shared footer pointed at AY's current Instagram profile on older pages.
+for (const link of document.querySelectorAll('a[href="https://www.instagram.com/addingyouu"]')) {
+  link.href = "https://www.instagram.com/addingyoultd/";
+}
+
 const byId = (id) => document.getElementById(id);
 const nav = byId("nav"),
   menu = byId("menu");
