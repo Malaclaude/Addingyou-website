@@ -1,0 +1,64 @@
+/* One example at a time. The document is always free to scroll. */
+#journey{--story-width:min(89.4vw,1300px);padding:clamp(42px,5.2vw,82px) 0}
+#journey :is(.journeyHead,.examples,.rail,.track){width:var(--story-width);margin-inline:auto}
+#journey .journeyHead{align-items:center;margin-bottom:21px}
+#journey h2{font-size:clamp(31px,3.55vw,55px);margin-bottom:.36em;max-width:none;line-height:1.1}
+#journey .journeyHead p{margin:0;font-size:clamp(16px,1.3vw,20px);text-wrap:balance}
+#journey .journeyHead br{display:none}
+#journey .controls{gap:10px;flex:none}
+#journey .controls span{order:-1;font-size:14px;margin-right:8px}
+#journey .controls button{width:44px;height:44px}
+#journey .controls button.story-play{background:#ffffff12;color:white;border:1px solid #ffffff72}
+#journey .controls button.story-play:hover{background:#34436a}
+#journey .story-play[hidden],#journey .story-play.paused .pause-icon,#journey .story-play:not(.paused) .play-icon{display:none}
+#journey .examples{border:0;gap:10px;margin-bottom:22px}
+#journey .examples button{font-size:clamp(15px,1.14vw,18px);padding:12px clamp(21px,2vw,34px);letter-spacing:-.018em;background:#202635;border:1px solid #bbc8f057;line-height:1.24;min-height:46px;color:#f9f9ff;border-radius:40px;transition:background .2s,color .2s}
+#journey .examples button:after{display:none}
+#journey .examples button:hover{background:#38435f}
+#journey .examples button[aria-pressed=true]{background:#b9d5ff;color:#08152e;border-color:#cee3ff}
+#journey .track{display:grid;position:relative;padding:0;gap:0;overflow:clip;touch-action:pan-y pinch-zoom;border-radius:24px;scroll-snap-type:none}
+#journey .step{grid-area:1/1;visibility:hidden;pointer-events:none;min-width:0;border-radius:0}
+#journey .step.is-shown,#journey:not([data-current]) .step:first-child{visibility:visible;pointer-events:auto}
+#journey .rail{display:flex;gap:7px;height:3px;margin-top:21px;background:none}
+#journey .rail:before{display:none}
+#journey .rail i{width:100%;height:100%;background:var(--lavender);transform-origin:left}
+#journey .rail i:not(.done,.now){opacity:.22}
+#journey .rail i.now{background:#93c3ff}
+#journey .stepCopy .ordinal{font-size:16px;color:var(--court-deep);border:0}
+#journey .stepCopy h3{font-size:clamp(27px,2.84vw,43px);margin:.39em 0;line-height:1.14;text-wrap:balance}
+#journey .stepCopy h4{margin:1.25em 0 .25em;font-size:clamp(16px,1.27vw,19px)}
+#journey .stepCopy p{font-size:clamp(16px,1.28vw,19px);line-height:1.5;max-width:42ch;text-wrap:pretty}
+@media(min-width:851px) and (hover:hover) and (pointer:fine){
+  #journey .step{grid-template-columns:1fr 1.09fr;grid-template-rows:1fr;min-height:clamp(370px,min(51svh,36vw),530px)}
+  #journey .stepCopy{padding:clamp(26px,3.5vw,56px)}
+  #journey .visual{min-height:0;container-type:size}
+  #journey .visual .poster{height:80%;width:min(54cqw,58cqh)}
+  #journey .visual .poster b{font-size:min(7.5cqw,7.8cqh);padding-bottom:24%}
+  #journey .visual .poster span{font-size:clamp(12px,3cqh,16px);padding:3%}
+  #journey .visual .ticket,#journey .visual .postcard{width:min(70cqw,69cqh);padding:min(3.5cqw,4cqh);border-radius:17px}
+  #journey .visual .ticket img{height:25cqh}
+  #journey .visual .postcard img{height:42cqh}
+  #journey .visual :is(.ticket,.postcard,.ledger) b{font-size:clamp(18px,4.4cqh,28px);line-height:1.17}
+  #journey .visual :is(.times,.ticket strong,small,.ledger div){font-size:clamp(12px,min(3.1cqw,3.1cqh),16px)}
+  #journey .visual .times{margin:4% 0}
+  #journey .visual .chat{width:min(75cqw,85cqh);gap:2.4cqh}
+  #journey .visual .chat span{padding:4.2%;font-size:clamp(14px,min(4cqw,3.98cqh),20px)}
+  #journey .visual .ledger{width:min(78cqw,86cqh);padding:min(4cqw,4.5cqh)}
+  #journey .visual .ledger div{padding:4.3% 0}
+  #journey .visual .art{width:min(23cqw,24cqh)}
+}
+@media(max-width:850px),(max-width:1000px) and (hover:none) and (pointer:coarse) and (max-height:540px){
+  #journey{--story-width:min(89vw,610px)}
+  #journey .journeyHead{margin-bottom:16px;gap:14px}
+  #journey .journeyHead .controls{display:none}
+  #journey .lower{display:flex;justify-content:center}
+  #journey .examples{gap:6px;margin-bottom:15px;justify-content:center}
+  #journey .examples button{padding:10px clamp(10px,3.3vw,20px);font-size:clamp(14px,3.7vw,17px)}
+  #journey h2{font-size:clamp(28px,7.75vw,41px);margin-inline:auto;max-width:19ch}
+  #journey .journeyHead p,#journey .stepCopy p{margin-inline:auto}
+  #journey .step{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  #journey .stepCopy{padding:21px}
+  #journey .stepCopy h3{font-size:clamp(24px,6.8vw,33px)}
+  #journey .stepCopy h4{margin-top:.92em}
+  #journey .visual{height:min(64vw,300px)}
+}

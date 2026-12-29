@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>/* Refresh starts a fresh visit. Direct section links and Back/Forward keep their targets. */
+(() => {
+ const nav=performance.getEntriesByType?.('navigation')?.[0];
+ if(nav?.type==='reload'||(!nav&&performance.navigation?.type===1)){
+   const prev=history.scrollRestoration;
+   if(prev)history.scrollRestoration='manual';
+   if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+   let touched=false;
+   const input=()=>{touched=true};
+   const events=['touchstart','pointerdown','wheel','keydown'];
+   events.forEach(e=>addEventListener(e,input,{passive:true,once:true}));
+   const top=()=>{if(!touched)window.scrollTo({top:0,left:0,behavior:'instant'})};
+   addEventListener('DOMContentLoaded',top,{once:true});
+   addEventListener('pageshow',()=>{
+     top();
+     requestAnimationFrame(()=>{
+       top();
+       if(prev)history.scrollRestoration=prev;
+       events.forEach(e=>removeEventListener(e,input));
+     });
+   },{once:true});
+ }
+ // Set the entrance state before the first frame, never after text has painted.
+ if('IntersectionObserver' in window && Element.prototype.animate &&
+   matchMedia('(max-width:850px),(hover:none),(pointer:coarse)').matches &&
+   !matchMedia('(prefers-reduced-motion:reduce)').matches){
+   document.documentElement.classList.add('ay-intro-ready');
+   setTimeout(()=>{if(!document.documentElement.hasAttribute('data-initialised'))document.documentElement.classList.remove('ay-intro-ready')},3500);
+ }
+})();
+</script><link rel="preload" href="/ay-club-v4/regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/ay-club-v4/bold.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/ay-favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="See how we helped Elevate explain its coaching, promote rugby camps and give parents and schools a clearer route to booking.">
+<link rel="canonical" href="https://addingyou.com/work/elevate/">
+<meta property="og:title" content="Elevate · Reaching families, schools and teams · ADDING YOU">
+<meta property="og:description" content="See how we helped Elevate explain its coaching, promote rugby camps and give parents and schools a clearer route to booking.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ADDING YOU">
+<meta property="og:url" content="https://addingyou.com/work/elevate/">
+<meta property="og:image" content="https://addingyou.com/ay-club-v4/share.png">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:alt" content="ADDING YOU. Marketing for sports, fitness and wellness clubs.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://addingyou.com/ay-club-v4/share.png">
+<meta name="twitter:title" content="Elevate · Reaching families, schools and teams · ADDING YOU">
+<meta name="twitter:description" content="See how we helped Elevate explain its coaching, promote rugby camps and give parents and schools a clearer route to booking.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://addingyou.com/#agency", "name": "ADDING YOU", "url": "https://addingyou.com/"}, {"@type": "WebSite", "@id": "https://addingyou.com/#website", "name": "ADDING YOU", "url": "https://addingyou.com/", "publisher": {"@id": "https://addingyou.com/#agency"}}, {"@type": "WebPage", "name": "Elevate · Reaching families, schools and teams · ADDING YOU", "description": "See how we helped Elevate explain its coaching, promote rugby camps and give parents and schools a clearer route to booking.", "url": "https://addingyou.com/work/elevate/", "isPartOf": {"@id": "https://addingyou.com/#website"}, "inLanguage": "en-GB"}]}</script>
+<title>Elevate · Reaching families, schools and teams · ADDING YOU</title>
+<link rel="stylesheet" href="/ay-club-v4/site-body/body.css"><link rel="stylesheet" href="/ay-club-v4/style.css"><link rel="stylesheet" href="/ay-club-v4/inside.css"><link rel="stylesheet" href="/ay-club-v4/mobile.css"><link rel="stylesheet" href="/ay-club-v4/inside-photos.css"><link rel="stylesheet" href="/ay-club-v4/layouts.css">
+<script defer src="/ay-club-v4/gsap.min.js"></script><script defer src="/ay-club-v4/ScrollTrigger.min.js"></script><script defer src="/ay-club-v4/waves.js"></script><script defer src="/ay-club-v4/inside.js"></script><link rel="stylesheet" href="/ay-club-v4/footer-mobile.css"><script defer src="/ay-club-v4/footer-mobile.js"></script><link rel="stylesheet" href="/ay-club-v4/phone-motion.css"><script defer src="/ay-club-v4/phone-motion.js"></script></head>
+<body id="top" class="interior elevate case-page"><a class="skip" href="#main">Skip to content</a><main class="site-main" id="up">
+<section class="opening  "><header class="mast">
+<a class="ay-lockup" href="/" aria-label="ADDING YOU home"><img src="/ay-club-v4/ay.svg" alt="" width="52" height="25"><b>ADDING<span>YOU</span></b></a>
+<button class="ay-toggle" type="button" aria-label="Menu" aria-controls="ay-links" aria-expanded="false"><i></i><i></i></button>
+<nav aria-label="Main navigation" id="ay-links"><a href="/services.html">Services</a><a href="/how-it-works/">How it works</a><a aria-current="page" href="/work.html">Our work</a><a href="/#clubs">Who we help</a><a href="/#faq">FAQs</a><a href="#book" class="menu-book">Book a call <bdi class="desktop-mark" aria-hidden="true">↗</bdi></a></nav>
+<a class="ay-call" href="#book">Book a call <span class="desktop-mark" aria-hidden="true">↗</span></a></header><div class="layout" id="main"><div class="opening-type"><div class="label"><i aria-hidden="true"></i>Elevate · West Midlands</div><h1>Reaching families, <span>schools and teams.</span></h1><p>A parent choosing a rugby camp wants to know who’ll coach their child. A school needs to see how mentoring fits into the day. We worked with Elevate on what each audience sees, from the first post to the welcome pack.</p><a href="/work.html#projects" class="read-on">All projects <span aria-hidden="true"><bdi class="desktop-mark" aria-hidden="true">↗</bdi></span></a></div><figure class="photo " data-lens><img src="/ay-club-v4/library/elevate-photo-coach.jpg" alt="An Elevate coach speaking to a group of young rugby players on the pitch." fetchpriority="high"></figure></div></section>
+<section class="chapter has-photo reverse"><div class="layout"><div class="chapter-type"><h2>Three camps, one post.</h2><p>For October half-term, we put the options side by side on Facebook and Instagram. Families could compare rugby at Stourbridge, football at Stourport Swifts and sports and crafts at Heathfield Knoll. Each flyer gave the age range, dates, times and a QR code to book through Enrolmy.</p><p>We introduced the coaches in separate posts. We also set up follow-up emails for people who enquired through camp adverts and sent a series of emails about the October camps.</p></div><figure class="photo " data-lens><img src="/ay-club-v4/library/elevate-photo-camps.webp" alt="Young players running a drill between cones at an Elevate camp." loading="lazy"></figure></div></section>
+<section class="chapter has-points "><div class="layout"><div class="chapter-type"><h2>What happens in a session?</h2><p>We used short videos, interviews and social posts to show how Elevate works with pupils, young players and adults.</p><figure class="photo " data-lens><img src="/ay-club-v4/library/elevate-photo-schools.jpg" alt="An instructor leading a movement session in a school hall." loading="lazy"></figure></div><div class="step-column"><ol class="steps"><li><h3>Elevate Schools</h3><p>A teacher explained how sport fitted into the school day. We also shared how coaches combined movement with maths and reading, and how mentors tracked pupil progress.</p></li><li><h3>Elevate Academy</h3><p>We introduced the rugby coaches, promoted individual masterclasses and explained what players get between sessions. We also designed six-week training booklets for three age groups.</p></li><li><h3>Elevate Events</h3><p>For the Beats Festival, we promoted the Sports Village so families could see what children could do while their parents enjoyed the festival.</p></li></ol></div></div></section>
+<section class="chapter has-photo reverse"><div class="layout"><div class="chapter-type"><h2>Taking the team out of the office.</h2><p>For Elevate Events, the job was to show an organiser what a team away day actually looks like. We cut the footage into a short film, keeping the focus on colleagues working together. The cover shows one of the challenges.</p></div><figure class="photo " data-lens><img src="/ay-club-v4/library/elevate-photo-away-day.jpg" alt="The Out of Office reel cover for Elevate Events, with a team carrying a tyre together." loading="lazy"></figure></div></section>
+<section class="chapter text-row "><div class="layout"><div class="chapter-type"><h2>From the brochure to the welcome pack.</h2><p>We designed separate brochures for primary and secondary schools. For alternative provision, we put together a brochure, a welcome pack and a behaviour agreement. We also created templates for staff to record learning goals and report on progress.</p><p>For the coaching team, we prepared membership agreements for regular and one-to-one sessions.</p><a class="read-on" href="/work.html">See more of our work <span aria-hidden="true"><bdi class="desktop-mark" aria-hidden="true">↗</bdi></span></a></div></div></section>
+<section class="chapter text-row "><div class="layout"><div class="chapter-type"><h2>One calendar for both teams.</h2><p>We built a shared planner for Elevate and ADDING YOU. Filming days, posts and campaigns sit on the same calendar. For each piece of work, both teams can see who’s responsible, what needs approval and when it’s due.</p><a class="read-on" href="/how-it-works/">How we work with clubs <span aria-hidden="true"><bdi class="desktop-mark" aria-hidden="true">↗</bdi></span></a></div></div></section>
+<aside class="continue-work"><a href="/work.html#projects"><bdi class="desktop-mark" aria-hidden="true">←</bdi> All projects</a><a href="/work/howe-and-co/">Next project <strong>Howe &amp; Co <bdi class="desktop-mark" aria-hidden="true">↗</bdi></strong></a></aside><section class="book" id="book">
+<div class="end-mesh" aria-hidden="true"></div><div class="founder"><img alt="" width="52" height="52" loading="lazy" src="/ay-club-v4/founder.webp"><div>Malachi Avstreih<small>Co-founder, ADDING YOU</small></div></div>
+<h2>Tell us about <br>your project<span>.</span></h2>
+<p>Tell me who you want to reach and what you’d like them to do. We’ll talk through where we could help.</p>
+<a class="ay-call" target="_blank" rel="noopener" href="https://api.leadconnectorhq.com/widget/booking/YEBOPXxXgBoiwOjr1hJ1">Book a 15-minute call <span class="desktop-mark" aria-hidden="true">↗</span></a>
+</section></main><div class="ay-page-body" data-ay-footer="">
+<div class="wrap siteMap"><div><strong>Membership services</strong><a href="/founding-memberships/">Founding memberships</a><a href="/membership-growth/">Membership growth</a><a href="/membership-consulting/">Membership consulting</a></div><div><strong>Club owners</strong><a href="/work/1iron-indoor-golf/">1IRON case study</a><a href="/guides/sell-founding-gym-memberships/">Gym pre-sale guide</a><a href="/blog.html">All guides</a><a href="/venue-growth/">Venue bookings</a></div><div><strong>ADDING YOU</strong><a href="/about/">Our team</a><a href="/services.html">All services</a><a href="/how-it-works/">How we work</a><a href="/work.html">Our work</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/company/addingyou">LinkedIn</a><a href="https://www.instagram.com/addingyoultd">Instagram</a></div></div><footer class="wrap"><a aria-label="AddingYou home" class="brand" href="/"><img alt="" height="652" src="/ay-club-v4/site-body/assets/ay.svg" width="1425"/>ADDING<span>YOU</span></a><a href="mailto:malachi@addingyou.com">malachi@addingyou.com</a><a href="tel:+447753907594">07753 907 594</a><a href="/enquiry-privacy.html">Privacy</a><small>© 2026 ADDING YOU LIMITED</small></footer><p class="wrap legal">ADDING YOU LIMITED is registered in England and Wales under company number 15812065. Registered office at S6 Nene Enterprise Centre, Freehold Street, Northampton NN2 6EF.</p>
+</div>
+</body></html>

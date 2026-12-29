@@ -1,0 +1,30 @@
+/* Room for one idea at a time. The home story and the secondary articles
+   have different spacing because the latter share a reading surface. */
+@media(max-width:850px),(max-width:1000px) and (hover:none) and (pointer:coarse) and (max-height:540px){
+ body{--chapter-space:clamp(64px,18vw,90px);--article-space:clamp(46px,12.5vw,66px)}
+ .site-main .ay-page-body{--space:var(--chapter-space)}
+ .site-main #story{padding-block:var(--chapter-space);gap:clamp(36px,10vw,48px)}
+ .site-main #visit{padding-block:var(--chapter-space) 26px;gap:clamp(38px,10vw,56px)}
+ .site-main #services{padding-block:var(--chapter-space)}
+ .site-main #services .offers{gap:22px}
+ .site-main #journey{padding-block:clamp(54px,14.8vw,80px)}
+ .site-main #delivery{padding-block:clamp(52px,14vw,80px)}
+ .site-main #delivery .delivery-steps li+li{padding-block:clamp(36px,9.6vw,52px)}
+ .site-main #faq{padding-block:var(--chapter-space)}
+ .site-main #faq h2,.site-main #services h2{margin-bottom:34px}
+ .site-main #book,.interior .site-main #book{padding-block:var(--chapter-space)}
+ .interior .site-main .chapter>.layout{padding-block:var(--article-space);row-gap:38px}
+ .interior .site-main .text-row>.layout{padding-block:clamp(39px,10.5vw,58px)}
+ .interior .site-main #projects{padding-block:var(--chapter-space)}
+ .interior .site-main #projects .case-list{gap:clamp(50px,13.5vw,76px)}
+ .site-main :is(.process-text a,.read-on,.golf-links a,.routes a,.project-jump){display:inline-flex;align-items:center;min-height:44px}
+ .site-main .book .ay-call{min-height:48px}
+ .site-main .hero .mast,.interior .site-main .opening .mast{
+   padding-inline:max(0px,env(safe-area-inset-left) - var(--inset),env(safe-area-inset-right) - var(--inset))
+ }
+}
+/* Reserve normal geometry. Pre-paint only the content that will enter.
+   The :where() selector leaves any design-specific rules in charge. */
+@media (prefers-reduced-motion:no-preference){
+ .ay-intro-ready main :where(.hero .headline>*,.opening-type,.opening .film,.statement h2,.story-pictures figure,.process-text h2,.offer,.journeyHead h2,.golf-frame,.quote blockquote,#clubs h2,.delivery-title,.service-art,#faq h2,.book h2,.chapter-type,.chapter>.layout>.photo,.case-link,.work-index-title):not([data-shown]):not(:focus-within){opacity:0}
+}

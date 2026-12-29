@@ -1,0 +1,71 @@
+/* 1IRON launch story. The wider frame is the clubhouse. Two details sit below it. */
+.ay-page-body #work.feature {
+  display:grid;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  align-items:center;
+  gap:clamp(36px,5.4vw,92px);
+  padding-block:clamp(72px,7.5vw,128px);
+  position:relative;
+}
+#work .featureText {position:relative;z-index:1}
+#work .golf-place{
+  display:flex;align-items:center;gap:17px;
+  color:#4f525f;font-size:clamp(14px,1.09vw,18px);font-weight:700;letter-spacing:-.015em;
+  margin-bottom:clamp(18px,1.6vw,30px)
+}
+#work .golf-place .iron{
+  margin:0 -13px;width:125px;height:auto;aspect-ratio:1;display:block;
+  object-fit:contain;object-position:center;clip-path:inset(29% 10%)
+}
+#work .golf-mark{height:47px;display:flex;align-items:center;overflow:hidden}
+#work .golf-place>span:last-child{padding-left:16px;border-left:1px solid #161f3855}
+.site-main .ay-page-body #work h2{
+  font-size:clamp(41px,4.8vw,79px);margin:0 0 .39em;line-height:1.015;
+  text-wrap:balance;max-width:14ch;letter-spacing:-.057em;
+}
+#work h2 em{color:#6741c3}
+.site-main .ay-page-body #work p{max-width:43ch;text-wrap:pretty}
+#work .golf-links{display:flex;flex-wrap:wrap;gap:17px clamp(20px,2vw,36px);align-items:center;margin-top:clamp(24px,2.5vw,40px)}
+#work .golf-links a{margin:0}
+#work .golf-links .btn{gap:16px}
+#work .golf-links .inlineStory{font-size:15px;display:inline-flex;align-items:center;gap:7px;line-height:1.4;text-decoration:none;border-bottom:1px solid;padding:6px 0 4px;transition:color .2s}
+#work .inlineStory:hover{color:var(--court-deep)}
+#work .golf-gallery{
+  display:grid;grid-template-columns:1.08fr 1fr;grid-template-rows:1.56fr 1fr;
+  position:relative;isolation:isolate;align-self:center;aspect-ratio:1.154;
+  gap:clamp(10px,1.02vw,17px);width:100%;min-width:0;
+}
+#work .golf-frame{position:relative;overflow:hidden;border-radius:clamp(14px,1.7vw,30px);background:#161e35;isolation:isolate}
+#work .golf-frame:first-child{grid-column:1/-1}
+#work .golf-frame img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+#work .golf-frame:first-child img{object-position:51% 41%}
+#work .golf-frame:nth-child(2) img{object-position:46% 50%}
+#work .golf-frame:nth-child(3) img{object-position:40% 50%}
+#work .golf-trace{
+  pointer-events:none;display:block;position:absolute;
+  left:-12.5%;top:-10%;width:55%;height:auto;overflow:visible;
+}
+#work .golf-trace .guide{fill:none;stroke:#97baf7;stroke-width:1.4;opacity:.8;stroke-dasharray:1 7;stroke-linecap:round}
+#work .golf-trace .flight{fill:none;stroke:url(#golf-colour);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+#work .golf-trace .ball{fill:#fafaf7;stroke:#6d52c1;stroke-width:2.25}
+@media(min-width:851px) and (max-width:1100px) {
+  .ay-page-body #work.feature{gap:4.6vw}
+  #work .golf-gallery{aspect-ratio:.94}
+  .site-main .ay-page-body #work h2{font-size:4.95vw}
+  #work .golf-links{gap:12px}
+  #work .golf-links .btn{padding:14px 17px;font-size:14px;gap:8px}
+  #work .golf-links .inlineStory{font-size:14px}
+}
+@media(max-width:850px),(max-width:1000px) and (hover:none) and (pointer:coarse) and (max-height:540px){
+  .ay-page-body #work.feature{grid-template-columns:minmax(0,1fr);gap:35px;padding-block:var(--space)}
+  #work .golf-place,#work .golf-links{justify-content:center}
+  #work .golf-place{margin-bottom:18px;gap:12px}
+  #work .golf-place>span:last-child{padding-left:12px}
+  #work .golf-mark{height:40px}
+  #work .golf-place .iron{width:108px;margin:0 -11px}
+  .site-main .ay-page-body #work h2{font-size:clamp(35px,9.8vw,52px);margin:0 auto 22px}
+  .site-main .ay-page-body #work p{margin-inline:auto;max-width:39ch}
+  #work .golf-links{flex-direction:column;gap:12px}
+  #work .golf-gallery{width:100%;margin:auto;aspect-ratio:1.05;gap:9px;grid-template-columns:1fr 1fr}
+  #work .golf-trace{display:none}
+}

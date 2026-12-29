@@ -1,0 +1,11 @@
+/* Keep the focal point in frame as the artwork moves from a desktop column
+   to a wider mobile panel. The panoramic team shot is always uncropped. */
+.interior .photo img[src$="/training.webp"] { object-position: 50% 22%; transform-origin: 50% 44%; }
+.interior .photo img[src$="/pilates.webp"] { object-position: 50% 67%; }
+.interior .photo img[src$="/strength.webp"] { object-position: 50% 59%; }
+.interior .photo img[src$="/fairway.webp"] { object-position: 28% 52%; }
+.interior .photo img[src$="/action.webp"] { object-position: 76% 30%; }
+.interior .photo img[src$="/team.webp"] { object-position: 37% 50%; }
+.interior .layout .photo img[src$="/studio.webp"] { object-position: 98% 50%; transform-origin: 84% 50%; }
+.interior .layout .photo img[src$="/on-location.webp"] { object-position: 85% 50%; transform-origin: 68% 50%; }
+.interior .photo.wide img { aspect-ratio: 2048/636; object-fit: contain; }

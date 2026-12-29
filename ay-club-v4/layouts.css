@@ -1,0 +1,167 @@
+/* Keep the header familiar. Give each kind of page its own opening. */
+.interior .opening .mast{z-index:6}
+.interior .opening .layout{position:relative}
+.interior .opening-type{position:relative;z-index:1}
+.interior .routes{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:28px}
+.interior .routes a{font-weight:700;display:inline-flex;align-items:center;gap:12px;min-height:42px;font-size:15px;line-height:1.3;letter-spacing:-.02em;border-bottom:1px solid #a7beef}
+.interior .routes a span{color:#bdd1ff}
+.interior .routes a:hover{color:#cdbdff}
+.interior .opening .read-on{line-height:1.4}
+.interior .opening .read-on:focus-visible,.case-link:focus-visible,.continue-work a:focus-visible{outline-offset:6px;outline:3px solid #739eff}
+
+/* On location, the team and venue photographs are the backdrop. */
+.location .opening>.wave{display:none}
+.location .opening .layout{isolation:isolate}
+.location .opening .opening-type p{max-width:44ch}
+.location .opening h1 span{color:#c9beff}
+.location .opening h1{max-width:16ch}
+.interior.work .opening-type h1{font-size:clamp(46px,5.3vw,83px);line-height:1.01}
+.interior.work .opening-type p{max-width:40ch}
+@media (min-width:851px) and ((min-width:1001px) or (min-height:541px) or (hover:hover) or (pointer:fine)) {
+ .location .opening .layout{display:flex;min-height:clamp(420px,36vw,565px);padding-block:clamp(44px,5vw,74px) clamp(64px,6.3vw,100px)}
+ .location .opening .opening-type{width:52%}
+ .location .opening>.photo{position:absolute;inset:0 0 0 auto;width:min(78%,calc(50% + 420px));height:100%;aspect-ratio:auto;border-radius:0;background:#101520;z-index:-1;mask-image:linear-gradient(90deg,transparent,#0005 19%,black 65%);pointer-events:none}
+ .location .opening>.photo:after{content:'';position:absolute;inset:0;background:linear-gradient(#08101eeb,#08101e9e 24%,transparent 50%,#08101e42),linear-gradient(90deg,#11131aee,transparent 80%)}
+ .location .opening .photo img{object-position:55% 45%}
+ .services .opening>.photo img{object-position:5% 32%}
+ .work .opening>.photo{top:clamp(76px,6.8vw,100px);height:auto;mask-image:linear-gradient(90deg,transparent,#0005 19%,black 65%),linear-gradient(transparent,#000 15%);mask-composite:intersect}
+ .work .opening>.photo img{object-position:66% 12%}
+ .work .opening>.photo:after{background:linear-gradient(90deg,#11131aee,transparent 86%)}
+ .venue-growth .opening>.photo img{object-position:100% 43%}
+ .reverse-lead .opening .layout{grid-template-columns:1.03fr 1fr}
+ .reverse-lead .opening .photo{order:-1;aspect-ratio:1.35;border-radius:22px 30% 22px 22px}
+ .reverse-lead .opening h1 span{color:#a2caff}
+ .consulting .opening .layout .photo{aspect-ratio:1.6}
+ .process-page .opening .layout .photo{aspect-ratio:1.54;border-radius:45% 22px 22px 45%}
+ .team-page .opening .layout{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+ .team-page .opening .opening-type{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:0 3vw;align-items:center}
+ .team-page .opening .opening-type .label{grid-column:1/-1}
+ .team-page .opening .opening-type p{margin-top:0}
+ .team-page .opening .photo.wide{margin-top:8px;grid-column:1/-1}
+}
+
+/* The portfolio is a linked gallery. Each picture, title and link is one target. */
+.showcase{max-width:1260px;width:calc(100% - 2 * var(--side));margin:auto;padding-block:clamp(45px,5vw,80px)}
+.showcase .work-index-title{margin:0 0 1em;font-size:clamp(30px,3vw,45px)}
+.case-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(46px,6vw,87px) clamp(22px,3.6vw,52px)}
+.case-link{display:flex;flex-direction:column;align-items:stretch}
+.case-link .photo{aspect-ratio:1.66;width:100%;background:#e9e8ef;position:relative}
+.case-link .photo img{transition:scale .64s cubic-bezier(.24,.78,.18,1)}
+.case-link .case-caption{flex:1;display:flex;flex-direction:column;align-items:start;padding-top:23px}
+.case-caption small{font-size:14px;line-height:1.4;letter-spacing:-.012em;color:#4b5270;font-weight:700}
+.case-caption h3{font-size:clamp(27px,2.45vw,39px);letter-spacing:-.042em;margin:8px 0 11px;line-height:1.1;text-wrap:balance}
+.case-caption p{font-size:clamp(16px,1.2vw,18px);line-height:1.52;color:#40414a;letter-spacing:-.014em;max-width:48ch;text-wrap:pretty;margin-bottom:19px}
+.case-caption span{margin-top:auto;font-size:16px;font-weight:700;color:#25469c}
+.case-caption i{display:inline-block;margin-left:7px;transition:transform .32s;font-style:normal}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .case-link:hover .photo img{scale:1.045}
+ .case-link:hover i{transform:translate(3px,-3px)}
+}
+.case-mark{font-size:32px;font-weight:700;display:grid;place-items:center;aspect-ratio:1.66;background:var(--night);border-radius:20px;color:white}
+.interior .photo:has(img[src*="/elevate-"]){background:#f4f4ec}
+.interior .photo img[src*="/elevate-"][src$=".png"]{object-fit:contain;padding:10%;box-sizing:border-box}
+.case-link .photo img[src$="camera.webp"]{object-position:50% 43%}
+.interior .photo img[src*="howe-van"]{object-position:center}
+.continue-work{display:flex;justify-content:space-between;gap:18px;align-items:center;margin:0 var(--side);padding:32px 0 50px;border-top:1px solid #2024372b}
+.continue-work a{font-weight:700;min-height:44px;display:flex;align-items:center;gap:16px;color:#424963}
+.continue-work strong{font-size:clamp(18px,1.63vw,25px);letter-spacing:-.03em;color:#234597}
+.interior.case-page .opening .label{font-size:clamp(16px,1.35vw,20px);letter-spacing:-.016em}
+.interior.case-page .opening .opening-type p{max-width:52ch}
+.interior.case-page .opening h1{font-size:clamp(38px,4vw,62px)}
+.interior.case-page .opening .layout .photo{aspect-ratio:1.45}
+.interior.case-page .opening .layout .read-on{font-size:15px}
+.interior.case-page.elevate .opening{background:radial-gradient(ellipse at right,#3e76878c,transparent 78%),#101a22}
+.interior.case-page.elevate .opening .label{color:#b9e5dc}
+.interior.case-page.howe .opening{background:radial-gradient(ellipse at left bottom,#10457f,transparent 70%),#0c182c}
+@media(min-width:851px){
+ .case-page .opening .layout{grid-template-columns:1.05fr 1fr}
+ .case-page .opening .layout .photo{order:-1}
+ .interior.case-page.elevate .opening .layout .photo{aspect-ratio:1.62}
+}
+
+/* Guides open like articles, with a by-topic heading on a quiet reading surface. */
+.article .opening>.wave{display:none}
+.interior.article .opening #main{background:#f0f3fb;display:grid;margin:0;grid-template-columns:1.15fr 1fr;gap:5vw;align-items:center;padding:clamp(44px,4.6vw,72px) var(--side);color:#161827}
+.article .opening #main h1{font-size:clamp(37px,3.67vw,56px);max-width:21ch;line-height:1.1}
+.article .opening #main .label,.article .opening #main h1 span,.article .opening #main a{color:#344fa3}
+.article .opening #main p{font-size:clamp(16px,1.3vw,19px);color:#373e53}
+.article .opening #main .photo{aspect-ratio:1.65}
+.article .opening.text-only #main{display:block}
+.article .opening.text-only #main .opening-type{max-width:760px;margin:auto;text-align:center}
+.article .opening.text-only #main .opening-type>*{margin-inline:auto}
+.article .opening.text-only .label{justify-content:center}
+.interior:is(.conversation,.reading-index,.error-page) .opening-type{text-align:center;max-width:765px;margin:auto}
+.interior:is(.conversation,.reading-index,.error-page) .opening-type>*{margin-inline:auto;justify-content:center}
+.interior .opening .contact-portrait{border-radius:50%;margin:0 auto 20px;width:100px;height:100px;display:block;object-fit:cover}
+.interior.contact .opening .label{display:none}
+.interior.reading-index .opening .routes{margin-top:32px}
+@media(max-width:850px),(max-width:1000px) and (hover:none) and (pointer:coarse) and (max-height:540px){
+ .interior .opening .layout .opening-type{width:100%;text-align:center}
+ .interior .opening .layout .opening-type h1{font-size:clamp(30px,9.2vw,46px)}
+ .interior .opening .layout .opening-type p{max-width:42ch}
+ .interior .routes{justify-content:center;gap:6px 14px}
+ .interior.article .opening #main{display:block;width:100%;padding:34px max(5.5vw,(100vw - 600px)/2)}
+ .interior.article .opening #main h1{font-size:clamp(29px,8.6vw,42px)}
+ .interior .opening .layout .photo:not(.wide){aspect-ratio:1.58}
+ .location .opening .layout{display:block;min-height:0}
+ .location .opening .layout{padding-bottom:25px}
+ .location .opening>.photo{position:relative;width:min(89vw,610px);margin:0 auto 36px;aspect-ratio:1.58;border-radius:16px;z-index:0}
+ .location .opening>.photo:after{display:none}
+ .case-list{grid-template-columns:1fr;gap:44px;text-align:center}
+ .case-link .case-caption{align-items:center;padding-top:18px}
+ .showcase{max-width:600px;width:89%}
+ .showcase .work-index-title{text-align:center}
+ .continue-work,.continue-work a{flex-direction:column;justify-content:center;gap:5px;text-align:center}
+ .continue-work{gap:16px}
+ .interior .opening .contact-portrait{height:83px;width:83px}
+}
+
+.interior.elevate .opening .opening-type h1 span{color:#b9e5dc}
+.interior.howe .opening .opening-type h1 span{color:#b5dbff}
+
+
+/* Project photography forms a single curved strip below the title. */
+.interior.showreel .opening{
+ background:radial-gradient(ellipse at 48% 69%,#28294c 0%,#181c30 38%,#0e111a 77%);
+ padding-bottom:clamp(30px,3.6vw,64px)
+}
+.showreel .opening>.wave{opacity:.5}
+.interior.showreel .opening .layout{padding-block:clamp(35px,5.4svh,84px) 0;margin:0 auto;width:93%;display:block;text-align:center}
+.interior.showreel .opening .opening-type h1{font-size:clamp(46px,min(6.5vw,10svh),108px);letter-spacing:-.062em;max-width:23ch;margin:0 auto;line-height:1.09}
+.interior.showreel .opening .opening-type p{max-width:56ch;margin:1em auto 0;font-size:clamp(16px,1.36vw,21px);line-height:1.5;color:#d7dcea;text-wrap:balance}
+.showreel .film{position:relative;isolation:isolate;margin:clamp(38px,4.5vw,78px) auto clamp(24px,2.6vw,54px);width:100%;display:block}
+.stills{display:flex;align-items:center;justify-content:center;width:min(92%,1720px);margin-inline:auto;height:clamp(180px,min(23vw,38svh),440px);gap:1.85%;perspective:1700px}
+.still{position:relative;flex:none;height:86%;width:15.7%;border-radius:clamp(16px,1.6vw,36px);isolation:isolate;overflow:hidden;background:#171b29;transform:rotate(var(--tilt)) translateY(var(--rise));box-shadow:0 12px 24px #060b1d42;display:block}
+.still img{width:100%;height:100%;display:block;object-fit:cover;transition:scale .68s cubic-bezier(.15,.77,.2,1)}
+.still:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff20;border-radius:inherit}
+.still-0{--tilt:-7deg;--rise:13%}
+.still-1{--tilt:-3.5deg;--rise:1%}
+.still-2{--tilt:0deg;--rise:-1%;height:99%;width:28%;z-index:1}
+.still-3{--tilt:3.5deg;--rise:1%}
+.still-4{--tilt:7deg;--rise:13%}
+.still-0 img{object-position:65% 50%}
+.still-1 img{object-position:57% 32%}
+.still-2 img{object-position:54% 53%}
+.still-3 img{object-position:44% 50%}
+.still-4 img{object-position:40% 50%}
+.project-jump{display:flex;align-items:center;justify-content:center;margin:0 auto;position:relative;width:fit-content;border-radius:100px;padding:15px 27px;color:#111b38;background:#c1d7ff;font-weight:700;font-size:16px;letter-spacing:-.018em;transition:background .2s ease}
+.project-jump:hover{background:#d5c8ff}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.still:hover img,.still:focus-visible img{scale:1.07}}
+.interior .photo img[src*="elevate-photo-coach"]{object-position:56% 32%}
+.interior .photo img[src*="elevate-photo-schools"]{object-position:50% 54%}
+.interior .photo:has(img[src*="elevate-photo-away-day"]){aspect-ratio:1.42;background:radial-gradient(ellipse at 50% 90%,#5099a9,#163d53 68%);border-radius:22px}
+.interior .photo img[src*="elevate-photo-away-day"]{object-fit:contain;padding:5%}
+@media(max-width:850px),(max-width:1000px) and (hover:none) and (pointer:coarse) and (max-height:540px){
+ .interior.showreel .opening .layout{width:min(90%,610px);padding-top:clamp(24px,5svh,56px)}
+ .interior.showreel .opening .opening-type h1{font-size:clamp(41px,11.4vw,69px);max-width:12ch}
+ .interior.showreel .opening .opening-type p{max-width:36ch;padding-inline:3px}
+ .showreel .film{margin:clamp(27px,4.8svh,42px) auto clamp(22px,3.4svh,40px)}
+ .showreel .stills{gap:3.4%;height:clamp(130px,min(52vw,32svh),342px)}
+ .showreel .still{width:22%;border-radius:13px}
+ .showreel .still-2{width:46%}
+ .showreel .still-1 img{object-position:58% 42%}
+ .showreel .still-3 img{object-position:46% 50%}
+ .showreel .still-0,.showreel .still-4{display:none}
+ .project-jump{font-size:15px;min-height:46px}
+}
+@media(min-width:960px){.work .case-list{grid-template-columns:repeat(3,minmax(0,1fr))}}

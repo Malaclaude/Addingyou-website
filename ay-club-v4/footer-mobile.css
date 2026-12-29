@@ -1,0 +1,80 @@
+@media (max-width:850px), (max-width:1000px) and (hover:none) and (pointer:coarse) and (max-height:540px) {
+  [data-ay-footer] .siteMap {
+    padding-block:18px 0;
+    gap:0;
+  }
+  [data-ay-footer] .siteMap details {
+    border-bottom:1px solid #14183224;
+    padding:0;
+  }
+  [data-ay-footer] .siteMap summary {
+    align-items:center;
+    padding:14px 30px;
+    min-height:54px;
+    font-size:16px;
+    letter-spacing:-.018em;
+  }
+  [data-ay-footer] .siteMap summary::before,
+  [data-ay-footer] .siteMap summary::after,
+  [data-ay-footer] .siteMap details[open] summary::after {
+    content:"";
+    position:absolute;
+    top:50%;
+    right:6px;
+    width:13px;
+    height:1.5px;
+    background:currentColor;
+    border-radius:2px;
+    transform:translateY(-50%);
+  }
+  [data-ay-footer] .siteMap summary::after {
+    transform:translateY(-50%) rotate(90deg);
+  }
+  [data-ay-footer] .siteMap details[open] summary {color:var(--court-deep)}
+  [data-ay-footer] .siteMap details a {
+    display:grid;
+    place-items:center;
+    font-size:15px;
+    line-height:1.45;
+    min-height:44px;
+    color:#393d50;
+    text-align:center;
+  }
+  [data-ay-footer] .siteMap details:not([open]) > a {display:none}
+  [data-ay-footer] .siteMap details[open] {padding-bottom:12px}
+  [data-ay-footer] footer.wrap {
+    display:grid;
+    grid-template-columns:auto auto;
+    justify-content:center;
+    gap:0 18px;
+    padding:20px 0 8px;
+    border:0;
+  }
+  [data-ay-footer] footer.wrap a {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+  }
+  [data-ay-footer] footer.wrap :is(.brand,[href^="mailto:"],[href^="tel:"]) {
+    grid-column:1/-1;
+  }
+  [data-ay-footer] footer.wrap .brand {margin:0 0 6px;font-size:17px}
+  [data-ay-footer] footer.wrap small {font-size:12px;margin:0;line-height:1.5}
+  [data-ay-footer] footer.wrap a[href$="privacy.html"] {font-size:13px}
+  [data-ay-footer] p.wrap.legal {
+    padding:0 0 max(28px,env(safe-area-inset-bottom));
+    font-size:12px;
+    line-height:1.6;
+    color:#575b6b;
+    text-wrap:balance;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    [data-ay-footer] .siteMap summary::after {transition:transform .22s ease-out}
+    [data-ay-footer] .siteMap details[open] a {animation:ay-footer-link .26s cubic-bezier(.22,.75,.3,1)}
+    @keyframes ay-footer-link {
+      from {opacity:.45;transform:translateY(-5px)}
+      to {opacity:1;transform:translateY(0)}
+    }
+  }
+}

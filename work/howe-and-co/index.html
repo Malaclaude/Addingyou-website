@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>/* Refresh starts a fresh visit. Direct section links and Back/Forward keep their targets. */
+(() => {
+ const nav=performance.getEntriesByType?.('navigation')?.[0];
+ if(nav?.type==='reload'||(!nav&&performance.navigation?.type===1)){
+   const prev=history.scrollRestoration;
+   if(prev)history.scrollRestoration='manual';
+   if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+   let touched=false;
+   const input=()=>{touched=true};
+   const events=['touchstart','pointerdown','wheel','keydown'];
+   events.forEach(e=>addEventListener(e,input,{passive:true,once:true}));
+   const top=()=>{if(!touched)window.scrollTo({top:0,left:0,behavior:'instant'})};
+   addEventListener('DOMContentLoaded',top,{once:true});
+   addEventListener('pageshow',()=>{
+     top();
+     requestAnimationFrame(()=>{
+       top();
+       if(prev)history.scrollRestoration=prev;
+       events.forEach(e=>removeEventListener(e,input));
+     });
+   },{once:true});
+ }
+ // Set the entrance state before the first frame, never after text has painted.
+ if('IntersectionObserver' in window && Element.prototype.animate &&
+   matchMedia('(max-width:850px),(hover:none),(pointer:coarse)').matches &&
+   !matchMedia('(prefers-reduced-motion:reduce)').matches){
+   document.documentElement.classList.add('ay-intro-ready');
+   setTimeout(()=>{if(!document.documentElement.hasAttribute('data-initialised'))document.documentElement.classList.remove('ay-intro-ready')},3500);
+ }
+})();
+</script><link rel="preload" href="/ay-club-v4/regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/ay-club-v4/bold.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/ay-favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="See how we helped Howe &amp; Co promote event catering and let customers know when a fish and chip van was due in their area.">
+<link rel="canonical" href="https://addingyou.com/work/howe-and-co/">
+<meta property="og:title" content="Howe &amp; Co · Fish and chips for the whole club · ADDING YOU">
+<meta property="og:description" content="See how we helped Howe &amp; Co promote event catering and let customers know when a fish and chip van was due in their area.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ADDING YOU">
+<meta property="og:url" content="https://addingyou.com/work/howe-and-co/">
+<meta property="og:image" content="https://addingyou.com/ay-club-v4/share.png">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:alt" content="ADDING YOU. Marketing for sports, fitness and wellness clubs.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://addingyou.com/ay-club-v4/share.png">
+<meta name="twitter:title" content="Howe &amp; Co · Fish and chips for the whole club · ADDING YOU">
+<meta name="twitter:description" content="See how we helped Howe &amp; Co promote event catering and let customers know when a fish and chip van was due in their area.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://addingyou.com/#agency", "name": "ADDING YOU", "url": "https://addingyou.com/"}, {"@type": "WebSite", "@id": "https://addingyou.com/#website", "name": "ADDING YOU", "url": "https://addingyou.com/", "publisher": {"@id": "https://addingyou.com/#agency"}}, {"@type": "WebPage", "name": "Howe & Co · Fish and chips for the whole club · ADDING YOU", "description": "See how we helped Howe & Co promote event catering and let customers know when a fish and chip van was due in their area.", "url": "https://addingyou.com/work/howe-and-co/", "isPartOf": {"@id": "https://addingyou.com/#website"}, "inLanguage": "en-GB"}]}</script>
+<title>Howe & Co · Fish and chips for the whole club · ADDING YOU</title>
+<link rel="stylesheet" href="/ay-club-v4/site-body/body.css"><link rel="stylesheet" href="/ay-club-v4/style.css"><link rel="stylesheet" href="/ay-club-v4/inside.css"><link rel="stylesheet" href="/ay-club-v4/mobile.css"><link rel="stylesheet" href="/ay-club-v4/inside-photos.css"><link rel="stylesheet" href="/ay-club-v4/layouts.css">
+<script defer src="/ay-club-v4/gsap.min.js"></script><script defer src="/ay-club-v4/ScrollTrigger.min.js"></script><script defer src="/ay-club-v4/waves.js"></script><script defer src="/ay-club-v4/inside.js"></script><link rel="stylesheet" href="/ay-club-v4/footer-mobile.css"><script defer src="/ay-club-v4/footer-mobile.js"></script><link rel="stylesheet" href="/ay-club-v4/phone-motion.css"><script defer src="/ay-club-v4/phone-motion.js"></script></head>
+<body id="top" class="interior howe case-page"><a class="skip" href="#main">Skip to content</a><main class="site-main" id="up">
+<section class="opening  "><header class="mast">
+<a class="ay-lockup" href="/" aria-label="ADDING YOU home"><img src="/ay-club-v4/ay.svg" alt="" width="52" height="25"><b>ADDING<span>YOU</span></b></a>
+<button class="ay-toggle" type="button" aria-label="Menu" aria-controls="ay-links" aria-expanded="false"><i></i><i></i></button>
+<nav aria-label="Main navigation" id="ay-links"><a href="/services.html">Services</a><a href="/how-it-works/">How it works</a><a aria-current="page" href="/work.html">Our work</a><a href="/#clubs">Who we help</a><a href="/#faq">FAQs</a><a href="#book" class="menu-book">Book a call <bdi class="desktop-mark" aria-hidden="true">↗</bdi></a></nav>
+<a class="ay-call" href="#book">Book a call <span class="desktop-mark" aria-hidden="true">↗</span></a></header><div class="layout" id="main"><div class="opening-type"><div class="label"><i aria-hidden="true"></i>Howe &amp; Co · Mobile catering</div><h1>Fish and chips for the <span>whole club.</span></h1><p>Howe &amp; Co’s blue and white vans serve fish and chips on regular village rounds. Our Christmas campaign showed local clubs and businesses they could hire one for their own event.</p><a href="/work.html#projects" class="read-on">All projects <span aria-hidden="true"><bdi class="desktop-mark" aria-hidden="true">↗</bdi></span></a></div><figure class="photo " data-lens><img src="/ay-club-v4/library/howe-van.jpg" alt="The serving hatch on a blue and white Howe &amp; Co fish and chip van." fetchpriority="high"></figure></div></section>
+<section class="chapter has-photo reverse"><div class="layout"><div class="chapter-type"><h2>A Christmas do with a difference.</h2><p>On Facebook and Instagram, we showed organisers what hiring a van would mean for their guests. The team brings the van to the venue and serves freshly cooked fish and chips straight from the hatch.</p><p>One post invited clubs to thank their volunteers. Another suggested hiring a van for a family gathering. Each gave the organiser a reason to get in touch about a date.</p></div><figure class="photo " data-lens><img src="/ay-club-v4/library/howe-fish.jpg" alt="A Howe &amp; Co team member preparing a fillet of fish beside the fryer." loading="lazy"></figure></div></section>
+<section class="chapter has-points "><div class="layout"><div class="chapter-type"><h2>Can we book a van?</h2><p>We set up the Instagram assistant to recognise when someone wants a van for an event and direct them to the catering team. Here’s what we asked organisers to have ready.</p></div><div class="step-column"><ol class="steps"><li><h3>The date and serving time</h3><p>When should the team be ready to serve? For a club awards night, that might be straight after the presentations.</p></li><li><h3>The venue postcode</h3><p>The catering team needs to know where the van would be travelling.</p></li><li><h3>A guest estimate</h3><p>A rough headcount gives the team a starting point for the quote.</p></li></ol></div></div></section>
+<section class="chapter text-row "><div class="layout"><div class="chapter-type"><h2>Where’s the van tonight?</h2><p>Regular customers had a different question. We created local route updates for social media and built a sign-up page where people could choose their area and ask for van alerts.</p><a class="read-on" href="/work.html">See more of our work <span aria-hidden="true"><bdi class="desktop-mark" aria-hidden="true">↗</bdi></span></a></div></div></section>
+<aside class="continue-work"><a href="/work.html#projects"><bdi class="desktop-mark" aria-hidden="true">←</bdi> All projects</a><a href="/work/1iron-indoor-golf/">Next project <strong>1IRON Indoor Golf <bdi class="desktop-mark" aria-hidden="true">↗</bdi></strong></a></aside><section class="book" id="book">
+<div class="end-mesh" aria-hidden="true"></div><div class="founder"><img alt="" width="52" height="52" loading="lazy" src="/ay-club-v4/founder.webp"><div>Malachi Avstreih<small>Co-founder, ADDING YOU</small></div></div>
+<h2>Tell us about <br>your project<span>.</span></h2>
+<p>Tell me who you want to reach and what you’d like them to do. We’ll talk through where we could help.</p>
+<a class="ay-call" target="_blank" rel="noopener" href="https://api.leadconnectorhq.com/widget/booking/YEBOPXxXgBoiwOjr1hJ1">Book a 15-minute call <span class="desktop-mark" aria-hidden="true">↗</span></a>
+</section></main><div class="ay-page-body" data-ay-footer="">
+<div class="wrap siteMap"><div><strong>Membership services</strong><a href="/founding-memberships/">Founding memberships</a><a href="/membership-growth/">Membership growth</a><a href="/membership-consulting/">Membership consulting</a></div><div><strong>Club owners</strong><a href="/work/1iron-indoor-golf/">1IRON case study</a><a href="/guides/sell-founding-gym-memberships/">Gym pre-sale guide</a><a href="/blog.html">All guides</a><a href="/venue-growth/">Venue bookings</a></div><div><strong>ADDING YOU</strong><a href="/about/">Our team</a><a href="/services.html">All services</a><a href="/how-it-works/">How we work</a><a href="/work.html">Our work</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/company/addingyou">LinkedIn</a><a href="https://www.instagram.com/addingyoultd">Instagram</a></div></div><footer class="wrap"><a aria-label="AddingYou home" class="brand" href="/"><img alt="" height="652" src="/ay-club-v4/site-body/assets/ay.svg" width="1425"/>ADDING<span>YOU</span></a><a href="mailto:malachi@addingyou.com">malachi@addingyou.com</a><a href="tel:+447753907594">07753 907 594</a><a href="/enquiry-privacy.html">Privacy</a><small>© 2026 ADDING YOU LIMITED</small></footer><p class="wrap legal">ADDING YOU LIMITED is registered in England and Wales under company number 15812065. Registered office at S6 Nene Enterprise Centre, Freehold Street, Northampton NN2 6EF.</p>
+</div>
+</body></html>
