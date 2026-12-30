@@ -1,0 +1,93 @@
+/* The site remains usable while the choice is open. */
+#ay-cookie-panel {
+  box-sizing:border-box;
+  position:fixed;
+  z-index:1500;
+  right:max(16px, env(safe-area-inset-right));
+  bottom:max(16px, env(safe-area-inset-bottom));
+  width:min(390px, calc(100vw - 32px));
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+  overflow:auto;
+  color:#08152e;
+  background:#fafaf7;
+  border:1px solid #08152e24;
+  border-radius:18px;
+  box-shadow:0 8px 36px #08152e30;
+  padding:18px;
+  text-align:left;
+  font:500 14px/1.48 Manrope,Arial,sans-serif;
+  letter-spacing:-.015em;
+  color-scheme:light;
+}
+#ay-cookie-panel[hidden] {display:none}
+#ay-cookie-panel strong {font-size:16px; font-weight:800}
+#ay-cookie-panel p {margin:6px 0 14px; color:#273349; font:inherit; letter-spacing:inherit}
+#ay-cookie-panel a {font:inherit; color:#2255b6; text-decoration:underline; text-underline-offset:2px}
+#ay-cookie-panel div {display:flex; gap:10px}
+#ay-cookie-panel button,
+footer.wrap button[data-ay-cookies] {
+  color:inherit;
+  border:0;
+  cursor:pointer;
+  appearance:none;
+  background:none;
+  padding:0;
+  min-height:44px;
+  font:700 14px/1.4 Manrope,Arial,sans-serif;
+}
+#ay-cookie-panel button[data-choice] {
+  flex:1;
+  color:white;
+  padding:7px;
+  border-radius:26px;
+  background:#153662;
+}
+#ay-cookie-panel button[data-choice]:hover {background:#2255b6}
+#ay-cookie-panel button[data-close] {
+  position:absolute;
+  top:4px;
+  right:4px;
+  width:44px;
+  font:500 24px/1 Arial,sans-serif;
+}
+#ay-cookie-panel :focus-visible, button[data-ay-cookies]:focus-visible {
+  outline:3px solid #5693f8;
+  outline-offset:2px;
+}
+footer.wrap button[data-ay-cookies]:hover {text-decoration:underline; text-underline-offset:4px}
+@media(max-width:850px) {
+  footer.wrap button[data-ay-cookies] {font-size:13px}
+  [data-ay-footer] footer.wrap:has(button[data-ay-cookies]) small {grid-column:1/-1;text-align:center}
+}
+@media(max-width:520px), (max-height:440px) {
+  #ay-cookie-panel {
+    padding:14px 16px;
+    font-size:13px;
+    right:max(10px, env(safe-area-inset-right));
+    bottom:max(10px, env(safe-area-inset-bottom));
+    width:min(390px, calc(100vw - 20px));
+  }
+  #ay-cookie-panel p {margin:5px 0 10px}
+}
+/* No overlap between the initial choice and the enquiry buttons. */
+@media (max-width:850px), (max-height:700px) {
+  .site-main > #ay-cookie-panel {
+    position:relative;
+    inset:auto;
+    margin:16px auto;
+    z-index:1;
+  }
+}
+@media (max-width:850px) and (min-height:720px) and (orientation:portrait) {
+  .site-main > .hero + #ay-cookie-panel {
+    position:absolute;
+    top:calc(100svh - max(106px, 13svh));
+    left:50%;
+    margin:0;
+    transform:translate(-50%,-100%);
+  }
+}
+@media (min-width:851px) and (max-width:1000px) and (max-height:540px) and (pointer:coarse) {
+  .site-main > #ay-cookie-panel {position:relative;inset:auto;margin:16px auto}
+}

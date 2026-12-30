@@ -7,8 +7,10 @@
   const config = window.AY_VENUE_FORM || {};
   const startedAt = Date.now();
   let busy = false;
+  let complete = false;
   let submissionId = crypto.randomUUID();
   let lastPayload = '';
+  let attribution;
   const showStatus = (message, error = false) => {
     status.textContent = message;
     status.classList.toggle('error', error);
@@ -29,7 +31,7 @@
   fields.hidden = false;
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (busy) return;
+    if (busy || complete) return;
     status.hidden = true;
     let firstInvalid;
     const data = Object.fromEntries(new FormData(form));
@@ -49,19 +51,25 @@
     if (firstInvalid) { firstInvalid.focus(); return; }
     const fingerprint = JSON.stringify(data);
     if (lastPayload && lastPayload !== fingerprint) submissionId = crypto.randomUUID();
+    let currentSource = {};
+    try { currentSource = window.ayAttribution?.() || {}; } catch { /* Optional measurement. */ }
+    if (lastPayload !== fingerprint) attribution = currentSource;
+    else if (JSON.stringify(attribution) !== JSON.stringify(currentSource)) attribution = {};
     lastPayload = fingerprint;
     busy = true;
     fields.disabled = true;
     label.textContent = 'Sending your enquiry…';
     try {
-      const response = await fetch(endpoint.href, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, submission_id: submissionId, started_at: startedAt }), signal: AbortSignal.timeout(18000), credentials: 'omit' });
+      const response = await fetch(endpoint.href, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, attribution, submission_id: submissionId, started_at: startedAt }), signal: AbortSignal.timeout(18000), credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer' });
       const result = await response.json();
       if (response.ok && result.status === 'accepted') {
+        complete = true;
         form.querySelector('fieldset').hidden = true;
-        showStatus('Your callback request has been received. Malachi will be in touch within one business day.');
+        showStatus('Thanks. We’ve received your request for a call with Malachi.');
+        window.dispatchEvent(new CustomEvent('ay:enquiry-success'));
         return;
       }
-      if (result.code === 'uncertain' || result.code === 'pending') {
+      if (result.code === 'uncertain' || result.code === 'pending' || result.code === 'conflict') {
         showStatus(`We couldn’t confirm delivery. Please email info@addingyou.com with reference ${submissionId.slice(0, 8)} so we can check before you submit again.`, true);
         return;
       }
