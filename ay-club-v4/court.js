@@ -61,7 +61,6 @@
   ];
   const arrivals=[10,16,3,11,1,7,17,6,2,18,9,4,15,8,0,14,5,19,13];
   const departures=[5,8,0,17,9,2,16,6,19,15,13,3,7,1,18,11,4,14,10];
-  const cycle=12400;
   // Separate sports equipment for the figures whose hands were empty.
   // Coordinates are grip and face centre in the original 1672 × 941 court.
   // The silhouette and its prop share one animation clock, even when paused.
@@ -146,13 +145,144 @@
       width:w/photo.naturalWidth*100+'%',height:h/photo.naturalHeight*100+'%'});
     return tile;
   }
+  // One illustrated route to the court per person. Coordinates are taken from
+  // the head (or the highest visible part) in the original court photograph.
+  const routes=[
+    [11,989,712,'instagram','Instagram video ad','Booked a first session'],
+    [10,678,710,'text','SMS follow-up','Rebooked a missed trial'],
+    [17,1364,612,'email','Member email campaign','Brought a guest'],
+    [2,265,758,'social','Local Facebook ad','Joined a beginners’ class'],
+    [8,925,551,'film','Coach introduction video','Booked a lesson'],
+    [1,230,635,'calendar','Online booking page','Reserved a trial place'],
+    [18,1553,707,'text','Booking reminder','Attended a first session'],
+    [3,392,534,'email','Waiting list email','Took a cancelled slot'],
+    [14,1090,631,'instagram','Instagram Stories ad','Booked a social game'],
+    [0,54,697,'email','Off-peak email offer','Booked a weekday court'],
+    [16,1325,556,'calendar','Trial booking link','Chose an evening session'],
+    [6,779,501,'social','Facebook retargeting','Returned to book a court'],
+    [19,1668,751,'text','SMS invitation','Joined a club open day'],
+    [9,689,636,'email','Follow-up after a trial','Booked a second visit'],
+    [15,1278,618,'film','Club tour video','Booked a visit'],
+    [4,419,557,'calendar','Online sign-up form','Joined a coaching group'],
+    [13,985,883,'email','Lapsed member email','Returned to the club'],
+    [5,482,506,'text','New enquiry follow-up','Confirmed a trial date'],
+    [7,862,533,'email','Membership invitation','Joined after a trial']
+  ];
+  const artwork={
+    instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.8" r=".75" fill="currentColor" stroke="none"/>',
+    text:'<path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 3v-3.2a2 2 0 0 1-1-1.8V6a2 2 0 0 1 2-2Z"/><path d="M7.5 9h9m-9 4h5"/>',
+    email:'<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4M9 15l2 2 4-4"/>',
+    social:'<path d="M4 9h4l12-5v16L8 15H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2ZM8 9v6l1 5H6l-1-5"/>',
+    film:'<rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3Z"/>'
+  };
+  const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+  function cast(h){
+    const group=h.querySelector('.lineup'),base=group.parentElement;
+    const b=base.getBoundingClientRect(),g=group.getBoundingClientRect();
+    const sx=g.width/1672,sy=g.height/941,w=b.width,t=b.height;
+    const x=n=>g.left-b.left+sx*n,y=n=>g.top-b.top+sy*n;
+    const seen=routes.flatMap(([id,cx,cy,icon,channel,result])=>{
+      const [,l,top,r,bottom]=roster.find(p=>p[0]===id);
+      // Reflections on the glass do not count as a second player.
+      const left=x(id===15?1264:l),right=x(id===1?248:r);
+      if(right<=0||left>=w||y(top)>=t||y(bottom)<=0)return [];
+      return [{id,icon,channel,result,left:x(l),top:y(top),width:(r-l)*sx,height:(bottom-top)*sy,
+        view:[l,top,r-l,bottom-top].join(' '),px:clamp(x(cx),7,w-7),py:clamp(y(cy)-8,6,t-6)}];
+    });
+    return {seen,b,w,t};
+  }
+  function overlaps(a,b,gap=8){
+    return a.x<b.x+b.w+gap&&a.x+a.w+gap>b.x&&a.y<b.y+b.h+gap&&a.y+a.h+gap>b.y;
+  }
+  function scoreLabel(player,w,t,box,excluded,previous){
+    const {px,py}=player,edge=10,space=clamp(t*.095,38,98);
+    const options=[];
+    const feet=player.top+player.height+6;
+    const subject={x:player.left,y:player.top,w:player.width,h:player.height};
+    const score=(left,top)=>{
+      const x=clamp(left,edge,w-box.w-edge),y=clamp(top,edge,t-box.h-edge);
+      const area={x,y,...box};
+      const goal=y>=feet?feet:py;
+      const nx=clamp(px,x+17,x+box.w-17),ny=clamp(goal,y,y+box.h);
+      const distance=Math.hypot(nx-px,ny-goal);
+      const blocked=excluded.some(e=>overlaps(e,area,9));
+      const overlap=previous && overlaps(area,previous.area,18);
+      const above=py-y-box.h;
+      const cost=(blocked?100000:0)+(overlaps(subject,area,5)?50000:0)
+        +(distance<10?12000:0)+(distance<16?160:0)+(overlap?230:0)
+        +Math.abs(distance-space)+.22*Math.abs(x+box.w/2-px)+(above>15?0:above>=0?36:76);
+      options.push({area,nx,ny,goal,cost});
+    };
+    for(const X of [px-box.w/2,px-22,px-box.w+22,px+55,px-box.w-55,excluded[0].x+excluded[0].w+20,w-box.w-edge,edge]){
+      for(const Y of [py-box.h-space,py-box.h-21,feet+space,feet+19,excluded[0].y+excluded[0].h+14,py+24,t-box.h-16]){
+        score(X,Y);
+      }
+    }
+    return options.sort((a,b)=>a.cost-b.cost)[0];
+  }
+  function direction(note,p,place){
+    const {area,nx,ny,goal:py}=place,{px}=p;
+    const badge=note.querySelector('.arrival-badge'),line=note.querySelector('.arrival-stroke');
+    Object.assign(badge.style,{left:area.x+'px',top:area.y+'px'});
+    const l=Math.min(nx,px)-6,t=Math.min(ny,py)-6;
+    Object.assign(line.style,{left:l+'px',top:t+'px',width:(Math.abs(nx-px)+12)+'px',height:(Math.abs(ny-py)+12)+'px'});
+    const m=(ny+py)/2-t;
+    line.firstChild.setAttribute('d','M'+(nx-l)+' '+(ny-t)+' C'+(nx-l)+' '+m+' '+(px-l)+' '+m+' '+(px-l)+' '+(py-t));
+    line.lastChild.setAttribute('cx',px-l);line.lastChild.setAttribute('cy',py-t);
+    const trace=note.querySelector('.arrival-trace');
+    Object.assign(trace.style,{left:p.left+'px',top:p.top+'px',width:p.width+'px',height:p.height+'px'});
+  }
+  function arrivalNotes(h){
+    const base=h.querySelector('.base'),title=h.querySelector('.headline'),{seen,b,w,t}=cast(h);
+    const notes=seen.map(p=>{
+      const el=document.createElement('div');
+      el.className='arrival-note';el.dataset.for=p.id;
+      el.setAttribute('aria-hidden','true');
+      el.innerHTML='<svg class="arrival-trace" viewBox="'+p.view+'"><path d="'+indoor[p.id]+'"/></svg>'+
+        '<svg class="arrival-stroke"><path pathLength="1"/><circle r="3.6"/></svg>'+
+        '<div class="arrival-badge"><span class="channel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">'+artwork[p.icon]+'</svg></span><span class="arrival-copy"><span>'+p.channel+'</span><strong>'+p.result+'</strong></span></div>';
+      base.append(el);
+      const badge=el.lastChild,line=badge.previousSibling,trace=el.firstChild;
+      return {el,badge,line,trace,p};
+    });
+    const limits=[title,h.querySelector('.basebar'),h.querySelector('.motion-toggle'),h.querySelector('.mast')].flatMap(el=>{
+      if(!el)return [];
+      const r=el.getBoundingClientRect();
+      return r.width&&r.height?[{x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height}]:[];
+    });
+    const boxes=notes.map(({badge})=>({w:badge.offsetWidth,h:badge.offsetHeight}));
+    let at=180,last;
+    notes.forEach((n,i)=>{
+      const place=scoreLabel(n.p,w,t,boxes[i],limits,last);
+      if(last){
+        const near=overlaps(last.area,place.area,24)||Math.abs(last.p.px-n.p.px)<boxes[i].w+36;
+        at+=w<=850||t<480||near?2370:1250;
+      }
+      n.at=at;direction(n.el,n.p,place);last={...place,p:n.p};
+    });
+    const depart=at+3450;
+    const starts=new Map(notes.map(n=>[n.p.id,n.at+500]));
+    const ends=new Map([...notes].sort((a,b)=>departures.indexOf(a.p.id)-departures.indexOf(b.p.id)).map((n,i)=>[n.p.id,depart+i*130]));
+    const duration=depart+notes.length*130+990;
+    function animate(add){
+      notes.forEach(({at,badge,line,trace})=>{
+        const play=(el,frames)=>add(el,frames.map(([dt,opacity,extra])=>({offset:(at+dt)/duration,opacity,...extra,easing:'cubic-bezier(.24,.72,.24,1)'})));
+        play(badge,[[0,0,{transform:'translateY(6px)'}],[300,1,{transform:'none'}],[1950,1,{transform:'none'}],[2280,0,{transform:'translateY(-4px)'}]]);
+        play(line.firstChild,[[150,0,{strokeDashoffset:1}],[240,1,{strokeDashoffset:.85}],[580,1,{strokeDashoffset:0}],[1790,1,{strokeDashoffset:0}],[2130,0,{strokeDashoffset:0}]]);
+        play(line.lastChild,[[470,0],[650,1],[1750,1],[2070,0]]);
+        play(trace,[[480,0],[820,.94],[1050,.85],[1860,0]]);
+      });
+    }
+    return {starts,ends,duration,animate,remove:()=>notes.forEach(n=>n.el.remove())};
+  }
   function loop(h,tiles,inside){
     const em=h.querySelector('.headline em');
     const animations=[];
     const button=document.createElement('button');
     button.type='button';button.className='motion-toggle';
     button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path class="pause" d="M6.5 5h3.7v14H6.5zM13.8 5h3.7v14h-3.7z"/><path class="play" d="M7 4l12 8-12 8z"/></svg>';
-    let visible=false,manual=false;
+    let visible=false,manual=false,sequence,cycle=12400;
     function control(){
       const staticView=reduced.matches||!Element.prototype.animate;
       button.hidden=staticView;
@@ -170,15 +300,25 @@
       const animation=el.animate(frames,{duration:cycle,iterations:Infinity,fill:'both'});
       animation.pause();animation.currentTime=0;animations.push(animation);
     }
-    function prepare(){
+    function prepare(keepTime=false){
+      const elapsed=keepTime===true&&animations[0]?animations[0].currentTime%cycle:0;
       animations.splice(0).forEach(animation=>animation.cancel());
+      sequence?.remove();sequence=null;
       em.classList.remove('court-accent');
+      tiles.forEach(([,tile])=>tile.hidden=false);
       if(!reduced.matches&&Element.prototype.animate){
+        button.hidden=false;
+        if(inside&&h.closest('.site-main')){
+          sequence=arrivalNotes(h);cycle=sequence.duration;
+          sequence.animate(add);
+        }
         for(const [id,tile] of tiles){
-          // Lead with the front court so each phone crop sees a player arrive first.
-          const start=inside?420+arrivals.indexOf(id)*222:520;
-          const end=inside?7900+departures.indexOf(id)*181:8840;
-          const fadeIn=inside?690:1890,fadeOut=inside?660:1850;
+          // Omit the off-camera players from the clock as well as the labels.
+          tile.hidden=!!sequence&&!sequence.starts.has(id);
+          if(tile.hidden)continue;
+          const start=sequence?sequence.starts.get(id):inside?420+arrivals.indexOf(id)*222:520;
+          const end=sequence?sequence.ends.get(id):inside?7900+departures.indexOf(id)*181:8840;
+          const fadeIn=inside?560:1890,fadeOut=inside?660:1850;
           add(tile,[
             {opacity:0,offset:0},
             {opacity:0,offset:start/cycle,easing:'cubic-bezier(.32,0,.26,1)'},
@@ -198,11 +338,22 @@
           {backgroundPosition:'100% 50%',offset:1}
         ]);
       }
+      if(elapsed)animations.forEach(a=>a.currentTime=elapsed%cycle);
       control();
     }
     button.addEventListener('click',()=>{manual=!manual;control()});
     h.append(button);
     prepare();
+    if(inside&&h.closest('.site-main')){
+      const box=h.querySelector('.base'),copy=h.querySelector('.headline');
+      const size=()=>[box.offsetWidth,box.offsetHeight,copy.offsetWidth,copy.offsetHeight].join(',');
+      let previous=size();
+      const reframe=new ResizeObserver(()=>{
+        const next=size();
+        if(next!==previous){previous=next;prepare(true)}
+      });
+      reframe.observe(box);reframe.observe(copy);
+    }
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;control()});
     observer.observe(h);
     document.addEventListener('visibilitychange',control);
@@ -226,6 +377,68 @@
     observer.observe(h);
     reduced.addEventListener('change',()=>{if(reduced.matches){observer.disconnect();finish()}});
   }
+  // Mobile #visit: one decoded court and one transparent player layer.
+  // Both share the same CSS crop. No masks or drawing on scroll or resize.
+  async function revealMobileVisit(h,empty,photo,inside){
+    const front=document.createElement('div');
+    front.className='base';
+    h.classList.add('court');
+    h.setAttribute('role','img');
+    h.setAttribute('aria-label',inside?'Players on indoor padel courts':'A player on a blue padel court');
+    photo.alt=empty.alt='';
+    const showPhoto=()=>{
+      front.replaceChildren(photo);
+      if(!front.isConnected)h.prepend(front);
+      h.dataset.mode='photo';h.dataset.open='yes';h.dataset.ready='yes';
+    };
+    if(!inside && (reduced.matches || !Element.prototype.animate || !window.IntersectionObserver)){
+      await photo.decode();
+      return showPhoto();
+    }
+    empty.src=folder+(inside?'Indoor%20empty.webp':'Outdoor%20empty.webp');
+    const decoded=await Promise.allSettled([empty.decode(),photo.decode()]);
+    if(decoded[0].status==='rejected')return showPhoto();
+    front.append(empty);h.prepend(front);
+    if(decoded[1].status==='rejected'){
+      h.setAttribute('aria-label',inside?'Indoor padel courts':'Outdoor padel court');
+      h.dataset.ready='fallback';return;
+    }
+    const w=photo.naturalWidth,t=photo.naturalHeight;
+    if(Math.abs(empty.naturalWidth/empty.naturalHeight-w/t)>.005)return showPhoto();
+    let layer;
+    try{
+      layer=cutout(photo,silhouettes[h.dataset.photo],[0,0,w,t],inside);
+    }catch(error){return showPhoto()}
+    layer.setAttribute('aria-hidden','true');
+    Object.assign(layer.style,{objectFit:'cover',objectPosition:'50% 50%',opacity:'0'});
+    front.append(layer);
+    h.dataset.mode='automatic';h.dataset.open='waiting';h.dataset.ready='yes';
+    let observer,fade;
+    const finish=()=>{
+      observer?.disconnect();
+      reduced.removeEventListener('change',onPreference);
+      layer.style.opacity='1';
+      if(fade){fade.onfinish=fade.oncancel=null;fade.cancel();fade=null}
+      h.dataset.open='yes';
+    };
+    function onPreference(){if(reduced.matches)finish()}
+    if(reduced.matches || !layer.animate || !window.IntersectionObserver)return finish();
+    reduced.addEventListener('change',onPreference);
+    observer=new IntersectionObserver(entries=>{
+      if(h.dataset.open!=='waiting' || !entries.some(e=>e.isIntersecting && e.intersectionRatio>=.26))return;
+      observer.disconnect();
+      if(reduced.matches)return finish();
+      h.dataset.open='opening';
+      // Keep the final state in CSS so releasing the animation cannot flash empty.
+      try{
+        fade=layer.animate([{opacity:0},{opacity:1}],{
+          duration:1650,easing:'cubic-bezier(.28,.05,.25,1)',fill:'both'
+        });
+        fade.onfinish=fade.oncancel=finish;
+      }catch(error){finish()}
+    },{threshold:.26});
+    observer.observe(h);
+  }
   async function build(h){
     const inside=h.dataset.photo==='indoor',hero=h.classList.contains('hero');
     const empty=new Image(),photo=new Image();
@@ -233,6 +446,10 @@
     empty.draggable=photo.draggable=false;
     empty.fetchPriority=photo.fetchPriority=hero?'high':'auto';
     photo.src=folder+(inside?'Indoor%20enhanced.webp':'Original.webp');
+    if(!hero && h.matches('#visit .process-pic') &&
+       matchMedia('(max-width:850px),(hover:none),(pointer:coarse)').matches){
+      return revealMobileVisit(h,empty,photo,inside);
+    }
     // A single decoded photo stays in its own box on touch screens. No animated
     // mask, resize observer or canvas that Safari needs to repaint while scrolling.
     const staticVisit=!hero && matchMedia('(max-width:850px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce)').matches;

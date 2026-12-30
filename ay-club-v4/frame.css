@@ -64,3 +64,68 @@
  .site-main .hero .headline p{max-width:52ch;margin-top:10px;line-height:1.3}
  .site-main .hero .motion-toggle{bottom:13px}
 }
+
+/* A full-bleed photograph under the existing, independently inset navigation. */
+@media (min-width:851px){
+ .site-main .hero[data-photo="indoor"] .base{
+   left:0;right:0;bottom:0;border-radius:0;box-shadow:none;
+ }
+ .site-main .hero[data-photo="indoor"] .base>img{object-position:50% 78%}
+ .site-main .hero[data-photo="indoor"] .lineup{top:78%;transform:translate(-50%,-78%)}
+}
+@media (min-width:851px) and (min-height:541px),(min-width:1001px),(min-width:851px) and (pointer:fine){
+ .site-main .hero[data-photo="indoor"] .headline{left:var(--frame-x)}
+ .site-main .hero[data-photo="indoor"] .basebar{left:var(--frame-x);bottom:max(22px,5svh)}
+ .site-main .hero[data-photo="indoor"] .motion-toggle{right:var(--frame-x);bottom:max(20px,4.5svh)}
+ .site-main .hero[data-photo="indoor"] .base:after{
+   background:linear-gradient(180deg,#0b132b9e,transparent 22%),linear-gradient(90deg,#040c21e0 0%,#05132bb5 21%,#07163445 51%,transparent 78%),linear-gradient(0deg,#02081696,transparent 29%);
+ }
+}
+/* The navigation stays in its own short, still blue band. */
+.site-main .hero[data-photo="indoor"]{--frame-head:clamp(66px,8.2svh,80px)}
+.site-main .hero[data-photo="indoor"] .mast{padding-block:0}
+.site-main .hero[data-photo="indoor"] .mast>.ay-call{min-height:40px;padding-block:.7em}
+@media (min-width:851px) and (min-height:541px),(min-width:1001px),(min-width:851px) and (pointer:fine){
+ .site-main .hero[data-photo="indoor"] .headline{top:clamp(18px,5.6svh,76px);transform:none}
+ .site-main .hero[data-photo="indoor"] .headline h1{font-size:clamp(41px,min(5.8vw,8.35svh),122px)}
+ .site-main .hero[data-photo="indoor"] .headline p{max-width:26em;line-height:1.36;margin-top:clamp(12px,1.75svh,26px)}
+ .site-main .hero[data-photo="indoor"] .headline .agency-label{margin-bottom:clamp(13px,1.85svh,25px)}
+ .site-main .hero[data-photo="indoor"] .base:after{
+    background:linear-gradient(180deg,#091327ac,transparent 26%),radial-gradient(ellipse 68% 69% at 2% 20%,#030b1dec,#06142eac 57%,transparent 95%),linear-gradient(0deg,#02081699,transparent 22%);
+ }
+}
+@media (max-width:850px),(max-width:1000px) and (hover:none) and (pointer:coarse) and (max-height:540px){
+ .site-main .hero[data-photo="indoor"]{--frame-head:clamp(56px,7.6svh,68px)}
+}
+@media (max-height:540px) and (orientation:landscape) and (max-width:1000px){
+ .site-main .hero[data-photo="indoor"]{--frame-head:48px}
+}
+.hero .arrival-note{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hero .arrival-badge{
+ position:absolute;display:flex;align-items:center;gap:.73em;
+ white-space:nowrap;background:#fff;color:#0c1b35;
+ border-radius:.91em;box-shadow:0 6px 22px #03163438,0 1px 3px #07204124;
+ padding:.73em 1em .77em .8em;font:700 clamp(.875rem,1vw,1.06rem)/1.2 Manrope,Arial,sans-serif;
+ letter-spacing:-.024em
+}
+.arrival-badge .channel-icon{
+ width:2.24em;height:2.24em;border-radius:.65em;background:#eaf2ff;
+ color:#205ed0;display:grid;place-items:center;flex-shrink:0
+}
+.arrival-badge svg{width:1.32em;height:1.32em}
+.arrival-copy{display:grid;gap:.18em;text-align:left}
+.arrival-copy span{color:#325eac;font-size:max(.75rem,.85em);font-weight:700;letter-spacing:-.01em}
+.arrival-copy strong{font-weight:800}
+@media (max-width:850px),(max-height:540px){
+ .hero .arrival-badge{font-size:.84rem;padding:.58em .83em .61em .64em;gap:.6em}
+ .arrival-badge .channel-icon{width:2em;height:2em}
+}
+.arrival-stroke,.arrival-trace{position:absolute;overflow:visible;pointer-events:none;fill:none}
+.arrival-trace path{stroke:#a4e4ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.arrival-trace{filter:drop-shadow(0 0 2px #125dfd) drop-shadow(0 0 5px #228eff)}
+.arrival-stroke path{stroke:#75caff;stroke-width:2.1;stroke-linecap:round;stroke-dasharray:1;filter:drop-shadow(0 1px 2px #062865)}
+.arrival-stroke circle{fill:#347ef5;stroke:#fff;stroke-width:1.65}
+.arrival-note .arrival-badge,.arrival-note .arrival-trace,.arrival-note .arrival-stroke :is(path,circle){opacity:0}
+@media(prefers-reduced-motion:reduce){.hero .arrival-note{display:none}}
+
+.hero .lineup .player[hidden]{display:none}
