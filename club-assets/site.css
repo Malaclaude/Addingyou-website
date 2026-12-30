@@ -91,7 +91,7 @@ figcaption {
   align-items: center;
 }
 header {
-  height: 88px;
+  height: 64px;
   justify-content: space-between;
   position: relative;
   z-index: 4;
@@ -151,11 +151,30 @@ footer a:hover {
   background: #353535;
   transform: translateY(-2px);
 }
-header .btn {
-  padding: 12px 20px;
-  font-size: 14px;
-  gap: 15px;
+header .brand {
+  font-size: 15px;
+  min-height: 44px;
 }
+header .brand img { width: 41px; }
+header nav { gap: clamp(15px, 1.9vw, 28px); }
+header nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  white-space: nowrap;
+}
+header .btn {
+  padding: 0 15px;
+  font-size: 14px;
+  gap: 9px;
+  min-height: 44px;
+  white-space: nowrap;
+  border-block: 4px solid transparent;
+  background-clip: padding-box;
+}
+header .btn:hover { background-clip: padding-box; }
+header .arrow { width: 16px; height: 16px; }
 #menu {
   display: none;
 }
@@ -502,8 +521,8 @@ footer .brand {
 }
 @media (max-width: 800px) {
   header {
-    height: 72px;
-    gap: 14px;
+    height: 56px;
+    gap: 7px;
   }
   .brand {
     font-size: 15px;
@@ -512,11 +531,13 @@ footer .brand {
     width: 41px;
     margin-right: 5px;
   }
+  header .brand { font-size: 14px; }
+  header .brand img { width: 36px; }
   header .btn {
     margin-left: auto;
-    font-size: 12px;
-    padding: 11px 14px;
-    gap: 8px;
+    font-size: 13px;
+    padding: 0 10px;
+    gap: 6px;
   }
   header .arrow {
     width: 15px;
@@ -524,9 +545,11 @@ footer .brand {
   }
   #menu {
     display: block;
-    font-size: 21px;
-    width: 32px;
-    height: 42px;
+    font-size: 19px;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    margin-right: -6px;
   }
   nav {
     display: none;
@@ -537,7 +560,9 @@ footer .brand {
     padding: 20px;
     box-shadow: 0 12px 32px #0002;
   }
-  nav.open {
+  header nav.open {
+    max-height: calc(100svh - 64px);
+    overflow-y: auto;
     display: grid;
     gap: 0;
   }

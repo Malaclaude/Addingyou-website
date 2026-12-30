@@ -82,9 +82,8 @@
  }
 }
 /* The navigation stays in its own short, still blue band. */
-.site-main .hero[data-photo="indoor"]{--frame-head:clamp(66px,8.2svh,80px)}
+.site-main .hero[data-photo="indoor"]{--frame-head:64px}
 .site-main .hero[data-photo="indoor"] .mast{padding-block:0}
-.site-main .hero[data-photo="indoor"] .mast>.ay-call{min-height:40px;padding-block:.7em}
 @media (min-width:851px) and (min-height:541px),(min-width:1001px),(min-width:851px) and (pointer:fine){
  .site-main .hero[data-photo="indoor"] .headline{top:clamp(18px,5.6svh,76px);transform:none}
  .site-main .hero[data-photo="indoor"] .headline h1{font-size:clamp(41px,min(5.8vw,8.35svh),122px)}
@@ -95,7 +94,7 @@
  }
 }
 @media (max-width:850px),(max-width:1000px) and (hover:none) and (pointer:coarse) and (max-height:540px){
- .site-main .hero[data-photo="indoor"]{--frame-head:clamp(56px,7.6svh,68px)}
+ .site-main .hero[data-photo="indoor"]{--frame-head:56px}
 }
 @media (max-height:540px) and (orientation:landscape) and (max-width:1000px){
  .site-main .hero[data-photo="indoor"]{--frame-head:48px}
@@ -140,3 +139,15 @@
 }
 /* The single lower link must not create an invisible hit area over the court. */
 .site-main .hero[data-photo="indoor"] .basebar{width:max-content;right:auto}
+
+/* Small felt balls share the receiver's opacity, pause and reduced-motion state. */
+.court .padel-ball{
+  position:absolute;display:block;pointer-events:none;
+  height:5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 37% 24%,#f6ff99,#dfef51 45%,#98ad29 91%);
+  box-shadow:0 .45px 1px #1c38585c
+}
+.court .padel-ball::after{
+  content:"";position:absolute;left:-35%;top:var(--bounce);width:160%;height:60%;
+  background:radial-gradient(ellipse,#102c586e,transparent 70%)
+}

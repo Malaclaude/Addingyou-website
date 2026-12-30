@@ -12,38 +12,38 @@
   const folder='/ay-club-v4/court/';
   // Crown and both contact points, in percentages of each decoded image.
   const anchors=[
-    [50.7,19.3,94.3,73.9,95.5],
-    [44.6,25,93.1,85,95.2],
-    [42.1,8.6,96.7,73.6,95.5],
-    [53.9,22.5,97.1,87.1,94.8],
-    [45.4,10,98.1,71.8,94.3],
-    [41.8,7.9,92.9,69.6,99],
-    [47.9,45,97.4,53.2,96.7],
-    [44.4,48.7,96.2,55.2,96.4],
-    [49.3,23.2,96,63.9,97.6],
-    [33.9,37.5,98.1,51.1,97.6],
-    [40.7,29.6,98.8,91.8,89.5],
-    [55.4,31.1,97.6,88.9,91.9],
-    [49.6,21.4,97.9,92.1,93.8],
-    [44.3,8.9,97.6,72.1,99.5]
+    [50.8,48.8,97.1,54.3,98.7],
+    [49.1,19.6,91.6,68.4,98.9],
+    [43,11,89,54,98],
+    [55.1,33.1,99.2,87.8,91.1],
+    [46.9,38.2,98.9,54.3,92.1],
+    [51.6,25.2,98.4,68.1,98.4],
+    [55,8,98,52,90],
+    [47.2,38.2,98.7,60.2,93.4],
+    [49,39,96,57,92],
+    [43.7,41.7,92.6,85.8,93.4],
+    [37.4,32.7,96.8,71.7,96.8],
+    [46,41.4,89.5,89.1,97.4],
+    [54.5,28.2,95,73.3,98.4],
+    [41,36,98,95,80]
   ];
   // Shoe positions on the 1672 × 941 plate. Far courts only provide context.
   // Each transparent photograph contains the whole player and racket together.
   const scene = [
-    ['left-far-left',381,582,51],
-    ['left-far-right',488,560,48],
-    ['centre-far-left',753,566,52],
-    ['centre-far-right',899,581,55],
-    ['right-far-left',1160,560,49],
-    ['right-far-right',1269,584,52],
-    ['left-near-left',111,716,82],
-    ['left-near-right',272,695,73],
-    ['centre-near-left',674,721,85],
-    ['centre-near-right',969,698,74],
-    ['right-near-left',1391,693,73],
-    ['right-near-right',1491,707,82],
-    ['centre-front-left',743,833,114],
-    ['centre-front-right',914,815,105]
+    ['left-far-left',378,576,52],
+    ['left-far-right',474,564,45],
+    ['centre-far-left',740,576,55],
+    ['centre-far-right',913,562,50],
+    ['right-far-left',1171,567,50],
+    ['right-far-right',1283,585,53],
+    ['left-near-left',124,714,78],
+    ['left-near-right',262,690,75],
+    ['centre-near-left',686,722,86],
+    ['centre-near-right',959,699,76],
+    ['right-near-left',1386,682,76],
+    ['right-near-right',1501,714,77],
+    ['centre-front-left',742,826,114],
+    ['centre-front-right',933,837,94]
   ];
   const arrivals=[13,1,6,4,8,0,11,2,12,5,7,10,3,9];
   const departures=[5,6,9,2,0,13,11,3,7,8,4,1,10,12];
@@ -55,11 +55,30 @@
     [6,'calendar','Trial booking page','Reserved a place'],
     [9,'email','Off-peak email offer','Booked a weekday court']
   ];
+  // One ball per active game. Distances are relative to the receiving
+  // player's tile so the racket and ball stay together at every crop.
+  const rallies={
+    'left-near-left': [115,53,91],
+    'right-near-right': [-14,27,91],
+    'centre-near-right': [-14,63,94],
+    'centre-front-right': [-5,78,97]
+  };
+  function addBall(tile,name){
+    const position=rallies[name];
+    if(!position)return;
+    const [x,y,floor]=position;
+    const ball=document.createElement('span');
+    ball.className='padel-ball';
+    // A little daylight between the ball and its shadow shows the bounce.
+    ball.style.left=x+'%';ball.style.top=y+'%';
+    ball.style.setProperty('--bounce',((floor-y)/5*100).toFixed(1)+'%');
+    tile.append(ball);
+  }
   async function makePlayers(){
     const results=await Promise.all(scene.map(async ([name,x,y,height],id)=>{
       const img=new Image();
       img.alt='';img.draggable=false;
-      img.src=folder+'players/'+name+'.webp';
+      img.src=folder+'players/'+name+'.webp?v=club-30';
       try{await img.decode()}catch{return null}
       const tile=document.createElement('div');
       tile.className='player';tile.dataset.player=id;
@@ -69,10 +88,12 @@
       Object.assign(tile.style,{left:(x-width/2)/1672*100+'%',top:(y-height*Math.max(ay,by)/100)/941*100+'%',
         width:width/1672*100+'%',height:height/941*100+'%'});
       for(const [left,top] of [[ax,ay],[bx,by]]){
+        if(top<Math.max(ay,by)-12 || (name==="left-near-left" && left===ax) || (name==="right-near-right" && left===bx))continue;
         const shadow=document.createElement('i');
         shadow.style.left=left+'%';shadow.style.top=top+'%';tile.append(shadow);
       }
       tile.append(img);
+      addBall(tile,name);
       return [id,tile];
     }));
     return results.filter(Boolean);
