@@ -10,22 +10,24 @@
   };
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const folder='/ay-club-v4/court/';
-  // Crown and both contact points, in percentages of each decoded image.
+  // In percentages of the player image: head x, baseline y, then the shoes
+  // touching the floor [x, y, angle, apparent length, weight]. The leading
+  // edges of the soles matter here, not the bottom centre of the image.
   const anchors=[
-    [50.8,48.8,97.1,54.3,98.7],
-    [49.1,19.6,91.6,68.4,98.9],
-    [43,11,89,54,98],
-    [55.1,33.1,99.2,87.8,91.1],
-    [46.9,38.2,98.9,54.3,92.1],
-    [51.6,25.2,98.4,68.1,98.4],
-    [55,8,98,52,90],
-    [47.2,38.2,98.7,60.2,93.4],
-    [49,39,96,57,92],
-    [43.7,41.7,92.6,85.8,93.4],
-    [37.4,32.7,96.8,71.7,96.8],
-    [46,41.4,89.5,89.1,97.4],
-    [54.5,28.2,95,73.3,98.4],
-    [41,36,98,95,80]
+    [50.8,98.7,[54,98,2,19,.74]],
+    [49.1,98.9,[19.6,91.6,-26,18,.5],[68.4,98.9,5,22]],
+    [43,98,[54,98,6,29]],
+    [55.1,99.2,[33.1,99.2,-8,19]],
+    [46.9,98.9,[38.2,98.9,-9,24],[54.3,92.1,4,17,.45]],
+    [51.6,98.4,[25.2,98.4,-6,21],[68.1,98.4,4,25]],
+    [55,98,[52,89,3,23],[8,98,-14,12,.4]],
+    [47.2,98.7,[60.2,93.4,2,22],[38.2,98.7,8,11,.4]],
+    [49,96,[39,96,2,23]],
+    [43.7,93.4,[41.7,92.6,1,25],[85.8,93.4,9,17,.66]],
+    [37.4,96.8,[32.7,96.8,-2,25]],
+    [46,97.4,[41.4,89.5,-8,21],[89.1,97.4,-11,15,.65]],
+    [54.5,98.4,[73.3,98.4,4,26],[30.5,94.8,22,13,.44]],
+    [41,98,[36,97.5,4,15]]
   ];
   // Shoe positions on the 1672 × 941 plate. Far courts only provide context.
   // Each transparent photograph contains the whole player and racket together.
@@ -55,24 +57,34 @@
     [6,'calendar','Trial booking page','Reserved a place'],
     [9,'email','Off-peak email offer','Booked a weekday court']
   ];
-  // One ball per active game. Distances are relative to the receiving
-  // player's tile so the racket and ball stay together at every crop.
+  // Four separate games at different points in a shot. Position, shadow,
+  // angle and exposure are tied to the player, never to the viewport.
   const rallies={
-    'left-near-left': [115,53,91],
-    'right-near-right': [-14,27,91],
-    'centre-near-right': [-14,63,94],
-    'centre-front-right': [-5,78,97]
+    'left-near-left':    [161,39,89, -24,1.6,89,54],
+    'right-near-right':  [-35,43,93,  20,1.1,10,26],
+    'centre-near-right': [-82,46,78,  21,1.82,11,61],
+    'centre-front-right':[-4,79,97,  -17,1.2,10,77]
   };
   function addBall(tile,name){
     const position=rallies[name];
     if(!position)return;
-    const [x,y,floor]=position;
+    const [x,y,floor,angle,travel,rx,ry]=position;
     const ball=document.createElement('span');
     ball.className='padel-ball';
-    // A little daylight between the ball and its shadow shows the bounce.
     ball.style.left=x+'%';ball.style.top=y+'%';
     ball.style.setProperty('--bounce',((floor-y)/5*100).toFixed(1)+'%');
+    ball.style.setProperty('--angle',angle+'deg');
+    ball.style.setProperty('--travel',travel);
     tile.append(ball);
+    if(CSS.supports('mask-image','radial-gradient(black,transparent)')){
+      const photo=tile.querySelector('img');
+      const action=document.createElement('span');
+      action.className='swing';
+      tile.style.setProperty('--racket',rx+'% '+ry+'%');
+      tile.style.setProperty('--swing',x>0?'1.6%':'-1.6%');
+      action.style.backgroundImage='url("'+photo.src+'")';
+      tile.append(action);
+    }
   }
   async function makePlayers(){
     const results=await Promise.all(scene.map(async ([name,x,y,height],id)=>{
@@ -83,14 +95,16 @@
       const tile=document.createElement('div');
       tile.className='player';tile.dataset.player=id;
       const width=height*img.naturalWidth/img.naturalHeight;
-      const [head,ax,ay,bx,by]=anchors[id];
+      const [head,base,...feet]=anchors[id];
       tile.dataset.anchor=head;
-      Object.assign(tile.style,{left:(x-width/2)/1672*100+'%',top:(y-height*Math.max(ay,by)/100)/941*100+'%',
+      Object.assign(tile.style,{left:(x-width/2)/1672*100+'%',top:(y-height*base/100)/941*100+'%',
         width:width/1672*100+'%',height:height/941*100+'%'});
-      for(const [left,top] of [[ax,ay],[bx,by]]){
-        if(top<Math.max(ay,by)-12 || (name==="left-near-left" && left===ax) || (name==="right-near-right" && left===bx))continue;
-        const shadow=document.createElement('i');
-        shadow.style.left=left+'%';shadow.style.top=top+'%';tile.append(shadow);
+      for(const [left,top,angle,length,weight=1] of feet){
+        const shade=document.createElement('i');
+        shade.className='sole';
+        Object.assign(shade.style,{left:left+'%',top:top+'%',width:length+'%',
+          transform:'translate(-50%,-45%) rotate('+angle+'deg)',opacity:weight});
+        tile.append(shade);
       }
       tile.append(img);
       addBall(tile,name);
@@ -269,7 +283,7 @@
         for(const [id,tile] of tiles){
           const start=sequence?sequence.starts.get(id):inside?420+arrivals.indexOf(id)*222:520;
           const end=sequence?sequence.ends.get(id):inside?7900+departures.indexOf(id)*181:8840;
-          const fadeIn=inside?560:1890,fadeOut=inside?660:1850;
+          const fadeIn=inside?360:1890,fadeOut=inside?400:1850;
           add(tile,[
             {opacity:0,offset:0},
             {opacity:0,offset:start/cycle,easing:'cubic-bezier(.32,0,.26,1)'},

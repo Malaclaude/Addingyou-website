@@ -129,25 +129,41 @@
  display:block;position:relative;width:100%;height:100%;max-width:none;
  object-fit:contain;pointer-events:none
 }
-.court div.player i{
- position:absolute;width:44%;height:6.5%;transform:translate(-50%,-50%);
- background:radial-gradient(ellipse,#08193694,transparent 70%)
+/* Only the part of a trainer bearing weight has a short contact shadow.
+   Diffuse light from the ceiling falls off within a shoe length. */
+.court .player .sole{
+ position:absolute;height:4.4%;pointer-events:none;
+ background:radial-gradient(ellipse,#071835c4 2%,#0d23558c 30%,transparent 74%)
 }
-.court div.player:before{
- content:'';position:absolute;inset:88% -18% -4%;
- background:radial-gradient(ellipse,#081f502c,transparent 71%)
+.court .player .sole::before{
+ content:'';position:absolute;inset:-113% -75% -106% -86%;
+ background:radial-gradient(ellipse,#0b255b50,transparent 70%)
 }
 /* The single lower link must not create an invisible hit area over the court. */
 .site-main .hero[data-photo="indoor"] .basebar{width:max-content;right:auto}
 
-/* Small felt balls share the receiver's opacity, pause and reduced-motion state. */
+/* A short exposure on the four hitting surfaces. One static detail layer
+   per stroke, using the same decoded texture. No full-scene filters. */
+.court .player .swing{
+ position:absolute;inset:0;pointer-events:none;
+ background-size:100% 100%;background-repeat:no-repeat;
+ mask-image:radial-gradient(ellipse 23% 19% at var(--racket),black 34%,transparent 95%);
+ filter:blur(.63px);transform:translate(var(--swing),-.35%);opacity:.53
+}
+.court .player:has(.swing)>img{
+ mask-image:radial-gradient(ellipse 23% 19% at var(--racket),#000b 20%,black 88%)
+}
 .court .padel-ball{
-  position:absolute;display:block;pointer-events:none;
-  height:5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(circle at 37% 24%,#f6ff99,#dfef51 45%,#98ad29 91%);
-  box-shadow:0 .45px 1px #1c38585c
+ position:absolute;display:block;pointer-events:none;height:5%;aspect-ratio:1;
+ transform:translate(-50%,-50%)
+}
+.court .padel-ball::before{
+ content:'';position:absolute;inset:4% 0;border-radius:50%;
+ transform:rotate(var(--angle)) scaleX(var(--travel));
+ background:radial-gradient(ellipse at 46% 44%,#f7ff96 0%,#e4f768 36%,#baea71ba 57%,#9bd83600 75%);
+ filter:blur(.32px)
 }
 .court .padel-ball::after{
-  content:"";position:absolute;left:-35%;top:var(--bounce);width:160%;height:60%;
-  background:radial-gradient(ellipse,#102c586e,transparent 70%)
+ content:'';position:absolute;left:-24%;top:var(--bounce);width:149%;height:64%;
+ background:radial-gradient(ellipse,#102c583b,transparent 70%)
 }
