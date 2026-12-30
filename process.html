@@ -14,15 +14,29 @@
   const single = name => query.getAll(name).length === 1 ? query.get(name) : null;
   const source = single('utm_source');
   const medium = single('utm_medium');
-  if (source === 'google' && medium === 'wix_google_business_profile') {
+  const assistants = new Map([
+    ['chatgpt.com','chatgpt'], ['www.chatgpt.com','chatgpt'], ['chat.openai.com','chatgpt'],
+    ['gemini.google.com','gemini'], ['claude.ai','claude'], ['www.claude.ai','claude'],
+    ['perplexity.ai','perplexity'], ['www.perplexity.ai','perplexity'],
+    ['copilot.microsoft.com','copilot']
+  ]);
+  const provider = assistants.get(source) || (new Set(assistants.values()).has(source) ? source : null);
+  if (provider && (!query.has('utm_medium') || medium === 'referral')) {
+    target.searchParams.set('utm_source', provider);
+    target.searchParams.set('utm_medium', 'referral');
+  } else if (source === 'ig' && medium === 'social') {
+    target.search = 'utm_source=instagram&utm_medium=social';
+  } else if (source === 'google' && medium === 'wix_google_business_profile') {
     target.search = 'utm_source=google&utm_medium=organic&utm_campaign=gbp&utm_content=website';
   } else if (['google','bing','duckduckgo','facebook','instagram','linkedin','meta'].includes(source)
       && ['organic','cpc','paid_social','social','referral'].includes(medium)) {
     target.searchParams.set('utm_source', source);
     target.searchParams.set('utm_medium', medium);
-    if (single('utm_campaign') === 'gbp') target.searchParams.set('utm_campaign', 'gbp');
-    const content = single('utm_content');
-    if (content === 'website' || content === 'booking') target.searchParams.set('utm_content', content);
+    if (source === 'google' && medium === 'organic' && single('utm_campaign') === 'gbp') {
+      target.searchParams.set('utm_campaign', 'gbp');
+      const content = single('utm_content');
+      if (content === 'website' || content === 'booking') target.searchParams.set('utm_content', content);
+    }
   }
   location.replace(target.href);
 })();

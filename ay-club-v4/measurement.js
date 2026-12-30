@@ -16,23 +16,43 @@
   let validUntil = 0;
 
   // Only fixed labels can leave this page. Never send raw URLs, terms or click IDs.
-  const fields = {
-    utm_source: ['google','bing','duckduckgo','facebook','instagram','linkedin','meta'],
-    utm_medium: ['organic','cpc','paid_social','social','referral'],
-    utm_campaign: ['gbp'],
-    utm_content: ['website','booking']
-  };
+  // Exact assistant hosts only. A Google or Bing search does not establish AI use.
+  // Keep these explicit URL aliases in sync with the legacy process.html redirect.
+  const assistants = new Map([
+    ['chatgpt.com','chatgpt'], ['www.chatgpt.com','chatgpt'], ['chat.openai.com','chatgpt'],
+    ['gemini.google.com','gemini'], ['claude.ai','claude'], ['www.claude.ai','claude'],
+    ['perplexity.ai','perplexity'], ['www.perplexity.ai','perplexity'],
+    ['copilot.microsoft.com','copilot']
+  ]);
+  const providers = new Set(assistants.values());
   function labels(input) {
-    const out = {};
-    for (const [key, allowed] of Object.entries(fields)) {
-      if (allowed.includes(input?.[key])) out[key] = input[key];
+    const {utm_source:raw, utm_medium:medium, utm_campaign:campaign, utm_content:content} = input || {};
+    const provider = assistants.get(raw) || (providers.has(raw) ? raw : null);
+    if (provider) {
+      return medium === undefined || medium === 'referral' ? {utm_source:provider, utm_medium:'referral'} : {};
     }
-    return out.utm_source && out.utm_medium ? out : {};
+    if (raw === 'ig' && medium === 'social') return {utm_source:'instagram', utm_medium:'social'};
+    if (raw === 'google' && medium === 'wix_google_business_profile') {
+      return {utm_source:'google',utm_medium:'organic',utm_campaign:'gbp',utm_content:'website'};
+    }
+    if (!['google','bing','duckduckgo','facebook','instagram','linkedin','meta'].includes(raw)
+      || !['organic','cpc','paid_social','social','referral'].includes(medium)) return {};
+    const out = {utm_source:raw, utm_medium:medium};
+    if (raw === 'google' && medium === 'organic' && campaign === 'gbp') {
+      out.utm_campaign = 'gbp';
+      if (content === 'website' || content === 'booking') out.utm_content = content;
+    }
+    return out;
   }
 
   function referringSite() {
     if (!document.referrer) return null;
-    const host = new URL(document.referrer).hostname;
+    const referring = new URL(document.referrer);
+    if (!['http:', 'https:'].includes(referring.protocol) || referring.port) return null;
+    const host = referring.hostname;
+    if (assistants.has(host)) {
+      return {origin:'https://' + host + '/', utm_source:assistants.get(host), utm_medium:'referral'};
+    }
     const match = host.match(/^(?:www\.|m\.|l\.|lm\.)?(google\.co\.uk|google\.com|bing\.com|duckduckgo\.com|facebook\.com|instagram\.com|linkedin\.com)$/);
     if (!match) return null;
     const network = match[1].split('.')[0];
@@ -45,9 +65,10 @@
 
   function startVisit() {
     const query = new URLSearchParams(location.search);
-    const tags = Object.fromEntries(query);
-    if (tags.utm_source === 'google' && tags.utm_medium === 'wix_google_business_profile') {
-      Object.assign(tags, {utm_medium:'organic', utm_campaign:'gbp', utm_content:'website'});
+    const tags = {};
+    for (const name of ['utm_source','utm_medium','utm_campaign','utm_content']) {
+      const values = query.getAll(name);
+      if (values.length) tags[name] = values.length === 1 ? values[0] : null;
     }
     const referrer = referringSite();
     source = labels(tags);
