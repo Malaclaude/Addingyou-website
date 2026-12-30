@@ -70,15 +70,15 @@
         return;
       }
       if (result.code === 'uncertain' || result.code === 'pending' || result.code === 'conflict') {
-        showStatus(`We couldn’t confirm delivery. Please email info@addingyou.com with reference ${submissionId.slice(0, 8)} so we can check before you submit again.`, true);
+        showStatus(`We couldn’t confirm delivery. Please email malachi@addingyou.com with reference ${submissionId.slice(0, 8)} so we can check before you submit again.`, true);
         return;
       }
       fields.disabled = false;
-      showStatus(result.code === 'rate_limited' ? 'Too many attempts. Please try again later or email info@addingyou.com.' : result.code === 'validation' ? 'Please check your details and try again.' : 'Your enquiry could not be sent. Your details are still here. Please try again later or email info@addingyou.com.', true);
+      showStatus(result.code === 'rate_limited' ? 'Too many attempts. Please try again later or email malachi@addingyou.com.' : result.code === 'validation' ? 'Please check your details and try again.' : 'Your enquiry could not be sent. Your details are still here. Please try again later or email malachi@addingyou.com.', true);
     } catch {
       // The relay may have received the request. Retain the same ID on retry.
       fields.disabled = false;
-      showStatus('We couldn’t confirm delivery. You can retry once using the same details, or email info@addingyou.com. Retrying this form uses the same request reference to avoid a duplicate.', true);
+      showStatus('We couldn’t confirm delivery. You can retry once using the same details, or email malachi@addingyou.com. Retrying this form uses the same request reference to avoid a duplicate.', true);
     } finally { busy = false; label.textContent = 'Request my callback'; }
   });
 })();
