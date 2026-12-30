@@ -16,18 +16,22 @@
   let validUntil = 0;
 
   // Only fixed labels can leave this page. Never send raw URLs, terms or click IDs.
-  // Exact assistant hosts only. A Google or Bing search does not establish AI use.
+  // Exact assistant and publication hosts only. A Google or Bing search does not establish AI use.
   // Keep these explicit URL aliases in sync with the legacy process.html redirect.
-  const assistants = new Map([
+  const referralHosts = new Map([
     ['chatgpt.com','chatgpt'], ['www.chatgpt.com','chatgpt'], ['chat.openai.com','chatgpt'],
     ['gemini.google.com','gemini'], ['claude.ai','claude'], ['www.claude.ai','claude'],
     ['perplexity.ai','perplexity'], ['www.perplexity.ai','perplexity'],
-    ['copilot.microsoft.com','copilot']
+    ['copilot.microsoft.com','copilot'],
+    ['gymbusinessnews.com','gymbusinessnews'],['www.gymbusinessnews.com','gymbusinessnews'],
+    ['uksupremefitness.com','uksupremefitness'],['www.uksupremefitness.com','uksupremefitness'],
+    ['northamptonshiresport.org','northamptonshiresport'],['www.northamptonshiresport.org','northamptonshiresport'],
+    ['workoutuk.co.uk','workoutuk'],['www.workoutuk.co.uk','workoutuk']
   ]);
-  const providers = new Set(assistants.values());
+  const providers = new Set(referralHosts.values());
   function labels(input) {
     const {utm_source:raw, utm_medium:medium, utm_campaign:campaign, utm_content:content} = input || {};
-    const provider = assistants.get(raw) || (providers.has(raw) ? raw : null);
+    const provider = referralHosts.get(raw) || (providers.has(raw) ? raw : null);
     if (provider) {
       return medium === undefined || medium === 'referral' ? {utm_source:provider, utm_medium:'referral'} : {};
     }
@@ -50,8 +54,8 @@
     const referring = new URL(document.referrer);
     if (!['http:', 'https:'].includes(referring.protocol) || referring.port) return null;
     const host = referring.hostname;
-    if (assistants.has(host)) {
-      return {origin:'https://' + host + '/', utm_source:assistants.get(host), utm_medium:'referral'};
+    if (referralHosts.has(host)) {
+      return {origin:'https://' + host + '/', utm_source:referralHosts.get(host), utm_medium:'referral'};
     }
     const match = host.match(/^(?:www\.|m\.|l\.|lm\.)?(google\.co\.uk|google\.com|bing\.com|duckduckgo\.com|facebook\.com|instagram\.com|linkedin\.com)$/);
     if (!match) return null;

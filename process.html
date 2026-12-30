@@ -14,13 +14,17 @@
   const single = name => query.getAll(name).length === 1 ? query.get(name) : null;
   const source = single('utm_source');
   const medium = single('utm_medium');
-  const assistants = new Map([
+  const referralHosts = new Map([
     ['chatgpt.com','chatgpt'], ['www.chatgpt.com','chatgpt'], ['chat.openai.com','chatgpt'],
     ['gemini.google.com','gemini'], ['claude.ai','claude'], ['www.claude.ai','claude'],
     ['perplexity.ai','perplexity'], ['www.perplexity.ai','perplexity'],
-    ['copilot.microsoft.com','copilot']
+    ['copilot.microsoft.com','copilot'],
+    ['gymbusinessnews.com','gymbusinessnews'],['www.gymbusinessnews.com','gymbusinessnews'],
+    ['uksupremefitness.com','uksupremefitness'],['www.uksupremefitness.com','uksupremefitness'],
+    ['northamptonshiresport.org','northamptonshiresport'],['www.northamptonshiresport.org','northamptonshiresport'],
+    ['workoutuk.co.uk','workoutuk'],['www.workoutuk.co.uk','workoutuk']
   ]);
-  const provider = assistants.get(source) || (new Set(assistants.values()).has(source) ? source : null);
+  const provider = referralHosts.get(source) || (new Set(referralHosts.values()).has(source) ? source : null);
   if (provider && (!query.has('utm_medium') || medium === 'referral')) {
     target.searchParams.set('utm_source', provider);
     target.searchParams.set('utm_medium', 'referral');
