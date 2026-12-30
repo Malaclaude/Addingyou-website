@@ -120,12 +120,23 @@
  .hero .arrival-badge{font-size:.84rem;padding:.58em .83em .61em .64em;gap:.6em}
  .arrival-badge .channel-icon{width:2em;height:2em}
 }
-.arrival-stroke,.arrival-trace{position:absolute;overflow:visible;pointer-events:none;fill:none}
-.arrival-trace path{stroke:#a4e4ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.arrival-trace{filter:drop-shadow(0 0 2px #125dfd) drop-shadow(0 0 5px #228eff)}
+.arrival-stroke{position:absolute;overflow:visible;pointer-events:none;fill:none}
 .arrival-stroke path{stroke:#75caff;stroke-width:2.1;stroke-linecap:round;stroke-dasharray:1;filter:drop-shadow(0 1px 2px #062865)}
 .arrival-stroke circle{fill:#347ef5;stroke:#fff;stroke-width:1.65}
-.arrival-note .arrival-badge,.arrival-note .arrival-trace,.arrival-note .arrival-stroke :is(path,circle){opacity:0}
+.arrival-note .arrival-badge,.arrival-note .arrival-stroke :is(path,circle){opacity:0}
 @media(prefers-reduced-motion:reduce){.hero .arrival-note{display:none}}
 
-.hero .lineup .player[hidden]{display:none}
+.court div.player>img{
+ display:block;position:relative;width:100%;height:100%;max-width:none;
+ object-fit:contain;pointer-events:none
+}
+.court div.player i{
+ position:absolute;width:44%;height:6.5%;transform:translate(-50%,-50%);
+ background:radial-gradient(ellipse,#08193694,transparent 70%)
+}
+.court div.player:before{
+ content:'';position:absolute;inset:88% -18% -4%;
+ background:radial-gradient(ellipse,#081f502c,transparent 71%)
+}
+/* The single lower link must not create an invisible hit area over the court. */
+.site-main .hero[data-photo="indoor"] .basebar{width:max-content;right:auto}
