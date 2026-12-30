@@ -5,7 +5,6 @@
   const status = document.getElementById('form-status');
   const label = document.getElementById('submit-label');
   const config = window.AY_VENUE_FORM || {};
-  const startedAt = Date.now();
   let busy = false;
   let complete = false;
   let submissionId = crypto.randomUUID();
@@ -39,7 +38,7 @@
     for (const input of form.querySelectorAll('input:not([name="fax_number"]),select')) {
       let message = '';
       if (input.required && !data[input.name]) message = 'Please complete this field.';
-      else if (input.name === 'email' && !input.validity.valid) message = 'Enter a valid email address.';
+      else if (input.name === 'email' && (!input.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))) message = 'Enter a valid email address, including the domain.';
       else if (input.name === 'phone' && !/^\+?[\d\s().-]{7,30}$/.test(data.phone)) message = 'Enter a valid phone number, including dialling code.';
       else if (input.name === 'phone' && (data.phone.replace(/\D/g, '').length < 7 || data.phone.replace(/\D/g, '').length > 15)) message = 'Enter a valid phone number.';
       else if (input.name === 'website' && data.website) {
@@ -51,18 +50,19 @@
     if (firstInvalid) { firstInvalid.focus(); return; }
     const fingerprint = JSON.stringify(data);
     if (lastPayload && lastPayload !== fingerprint) submissionId = crypto.randomUUID();
-    let currentSource = {};
-    try { currentSource = window.ayAttribution?.() || {}; } catch { /* Optional measurement. */ }
-    if (lastPayload !== fingerprint) attribution = currentSource;
-    else if (JSON.stringify(attribution) !== JSON.stringify(currentSource)) attribution = {};
-    lastPayload = fingerprint;
     busy = true;
     fields.disabled = true;
     label.textContent = 'Sending your enquiry…';
     try {
-      const response = await fetch(endpoint.href, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, attribution, submission_id: submissionId, started_at: startedAt }), signal: AbortSignal.timeout(18000), credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer' });
+      const elapsed_ms = await config.elapsedMs();
+      let currentSource = {};
+      try { currentSource = window.ayAttribution?.() || {}; } catch { /* Optional measurement. */ }
+      if (lastPayload !== fingerprint) attribution = currentSource;
+      else if (JSON.stringify(attribution) !== JSON.stringify(currentSource)) attribution = {};
+      lastPayload = fingerprint;
+      const response = await fetch(endpoint.href, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, attribution, submission_id: submissionId, elapsed_ms }), signal: AbortSignal.timeout(18000), credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer' });
       const result = await response.json();
-      if (response.ok && result.status === 'accepted') {
+      if (response.ok && result.status === 'accepted' && result.submission_id === submissionId) {
         complete = true;
         form.querySelector('fieldset').hidden = true;
         showStatus('Thanks. We’ve received your request for a call with Malachi.');

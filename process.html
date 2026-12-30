@@ -1,1 +1,30 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How it works | ADDING YOU</title><link rel="canonical" href="https://addingyou.com/how-it-works/"><meta http-equiv="refresh" content="0;url=/how-it-works/"></head><body><p>Our process page has moved. <a href="/how-it-works/">See how ADDING YOU works.</a></p></body></html>
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>How it works | ADDING YOU</title>
+<link rel="canonical" href="https://addingyou.com/how-it-works/">
+<noscript><meta http-equiv="refresh" content="0;url=/how-it-works/"></noscript>
+<script>
+(() => {
+  // Mirror measurement.js labels only. No storage, analytics or user-supplied destination.
+  const target = new URL('/how-it-works/', location.origin);
+  const query = new URLSearchParams(location.search);
+  const single = name => query.getAll(name).length === 1 ? query.get(name) : null;
+  const source = single('utm_source');
+  const medium = single('utm_medium');
+  if (source === 'google' && medium === 'wix_google_business_profile') {
+    target.search = 'utm_source=google&utm_medium=organic&utm_campaign=gbp&utm_content=website';
+  } else if (['google','bing','duckduckgo','facebook','instagram','linkedin','meta'].includes(source)
+      && ['organic','cpc','paid_social','social','referral'].includes(medium)) {
+    target.searchParams.set('utm_source', source);
+    target.searchParams.set('utm_medium', medium);
+    if (single('utm_campaign') === 'gbp') target.searchParams.set('utm_campaign', 'gbp');
+    const content = single('utm_content');
+    if (content === 'website' || content === 'booking') target.searchParams.set('utm_content', content);
+  }
+  location.replace(target.href);
+})();
+</script>
+</head><body><p>Our process page has moved. <a href="/how-it-works/">See how ADDING YOU works.</a></p></body></html>

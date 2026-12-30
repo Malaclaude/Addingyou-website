@@ -11,7 +11,6 @@
   const send = form.querySelector('[type="submit"]');
   const status = dialog.querySelector('[role="status"]');
   const heading = dialog.querySelector('h2');
-  const startedAt = Date.now();
   let busy = false;
   let closed = false;
   let fingerprint = '';
@@ -69,22 +68,21 @@
       if (!input.reportValidity()) return;
     }
     const current = JSON.stringify(data);
-    // Only changed answers start a new request. A timeout must not create a second alert.
-    let attribution = {};
-    try { attribution = window.ayAttribution?.() || {}; } catch { /* Optional measurement. */ }
-    if (current !== fingerprint) {
-      payload = { ...data, form_type: 'callback', page_path: form.dataset.pagePath,
-        attribution, submission_id: crypto.randomUUID(), started_at: startedAt };
-      fingerprint = current;
-    } else if (JSON.stringify(payload.attribution) !== JSON.stringify(attribution)) {
-      // If consent expired or was withdrawn, never resend old labels. Reuse the ID
-      // so the relay can prevent a duplicate even if the first request went through.
-      payload.attribution = {};
-    }
     busy = true;
     fields.disabled = true;
     send.textContent = 'Sending…';
     try {
+      const elapsed_ms = await config.elapsedMs();
+      // Read the current consent after any wait. A retry keeps its request ID.
+      let attribution = {};
+      try { attribution = window.ayAttribution?.() || {}; } catch { /* Optional measurement. */ }
+      if (current !== fingerprint) {
+        payload = { ...data, form_type: 'callback', page_path: form.dataset.pagePath,
+          attribution, submission_id: crypto.randomUUID(), elapsed_ms };
+        fingerprint = current;
+      } else if (JSON.stringify(payload.attribution) !== JSON.stringify(attribution)) {
+        payload.attribution = {};
+      }
       const response = await fetch(endpoint.href, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
         signal: AbortSignal.timeout(18000), credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer'
@@ -103,7 +101,7 @@
         report('We couldn’t send your request. Try again or email us below.', true);
       }
     } catch {
-      report('We couldn’t confirm delivery. Retry with the same details or email us with reference ' + payload.submission_id.slice(0, 8) + '.', true);
+      report(payload ? 'We couldn’t confirm delivery. Retry with the same details or email us with reference ' + payload.submission_id.slice(0, 8) + '.' : 'We couldn’t start your request. Refresh the page or email us below.', true);
     } finally {
       busy = false;
       fields.disabled = closed;
