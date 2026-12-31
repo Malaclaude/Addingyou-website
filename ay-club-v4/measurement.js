@@ -1,4 +1,4 @@
-/* Optional analytics. No Google script, source storage or tagged links before opt-in. */
+/* Independent opt-ins. No Google or Microsoft script before its own affirmative choice. */
 (() => {
   'use strict';
   if (window.ayAttribution) return;
@@ -42,6 +42,11 @@
     if (!['google','bing','duckduckgo','facebook','instagram','linkedin','meta'].includes(raw)
       || !['organic','cpc','paid_social','social','referral'].includes(medium)) return {};
     const out = {utm_source:raw, utm_medium:medium};
+    // Two reviewed public ad-group labels. No unique click identifiers or search terms.
+    if (raw === 'google' && medium === 'cpc' && campaign === 'ay_uk_clubs' && ['gym','health_club'].includes(content)) {
+      out.utm_campaign = 'ay_uk_clubs';
+      out.utm_content = content;
+    }
     if (raw === 'google' && medium === 'organic' && campaign === 'gbp') {
       out.utm_campaign = 'gbp';
       if (content === 'website' || content === 'booking') out.utm_content = content;
@@ -188,6 +193,123 @@
     decorate();
   }
 
+  // Only this explicitly reviewed set of public pages is eligible for replay.
+  // Empty configuration is intentionally inert. Never read a project ID from a URL.
+  const clarityProject = '101nwppqyau';
+  const replayAvailable = /^[a-z0-9]{6,24}$/.test(clarityProject);
+  const replayPages = new Set([
+    '/', '/about/', '/services.html', '/contact.html', '/how-it-works/',
+    '/founding-memberships/', '/membership-growth/', '/membership-consulting/',
+    '/work.html', '/work/1iron-indoor-golf/', '/work/elevate/', '/work/howe-and-co/',
+    '/blog.html', '/blog-facebook-ads.html', '/blog-ai-in-business.html', '/blog-grow-sport-ai.html',
+    '/guides/sell-founding-gym-memberships/', '/guides/gym-marketing-agency-costs/'
+  ]);
+  const replayChoice = saved => saved?.replayVersion === 1 && saved?.replay === true;
+  let replayScript, suspended = false;
+
+  function cleanAddress(url) {
+    if (url.origin !== 'https://addingyou.com' || url.username || url.password ||
+      !replayPages.has(url.pathname)) return false;
+    if (url.hash && !['#book','#clubs','#contact','#faq','#journey','#work','#services',
+      '#top','#main','#up','#fee','#compare','#payback','#checklist',
+      '#booking-system','#padel-and-gym','#team','#before-signing','#after-opening','#launch-cost',
+      '#ownership','#evidence','#campaign-fee','#northampton'].includes(url.hash)) return false;
+    if (!url.search) return true;
+    // An approved tag mixed with an arbitrary key, click identifier or duplicate
+    // must not release the complete URL to session replay.
+    if (!/^\?utm_[a-z]+=[a-z0-9_.-]+(?:&utm_[a-z]+=[a-z0-9_.-]+)*$/.test(url.search)) return false;
+    const pairs = [...url.searchParams];
+    const raw = Object.fromEntries(pairs);
+    const safe = labels(raw);
+    if (!safe.utm_source || pairs.length !== Object.keys(raw).length) return false;
+    return pairs.every(([key,value]) => safe[key] === value ||
+      (key === 'utm_source' && (referralHosts.get(value) === safe.utm_source ||
+        (value === 'ig' && safe.utm_source === 'instagram'))));
+  }
+
+  function cleanReplayPage() {
+    if (!production || window.self !== window.top || navigator.globalPrivacyControl === true ||
+        canonical !== location.origin + location.pathname || !cleanAddress(new URL(location.href))) return false;
+    if (document.referrer) {
+      const from = new URL(document.referrer);
+      if (from.origin === location.origin) {
+        if (!cleanAddress(from)) return false;
+      } else if (from.protocol !== 'https:' || from.href !== from.origin + '/' || !referringSite()) return false;
+    }
+    if (document.querySelector('#ay-callback[open], [data-clarity-unmask]')) return false;
+    for (const field of document.querySelectorAll('form,input,select,textarea,[contenteditable]')) {
+      if (field.closest('#ay-cookie-panel')) continue;
+      if (!field.closest('dialog#ay-callback') || field.value) return false;
+    }
+    return true;
+  }
+
+  function eraseReplayData() {
+    try { sessionStorage.removeItem('_cltk'); } catch {}
+    try {
+      for (const name of ['_clck','_clsk']) {
+        for (const domain of ['', '; Domain=addingyou.com']) {
+          document.cookie = name + '=; Path=/; Max-Age=0; SameSite=Lax' + domain;
+        }
+      }
+    } catch {}
+  }
+
+  function startReplay() {
+    if (!replayAvailable || !replayChoice(choice) || replayScript || suspended ||
+        window.clarity || !cleanReplayPage()) return;
+    document.body.setAttribute('data-clarity-mask','true');
+    // Do not initialise a cookieless tracker while undecided. The case of both
+    // ConsentV2 keys is significant. There is never consent for advertising.
+    const tag = document.createElement('script');
+    replayScript = tag;
+    window.clarity = function() {
+      if (replayScript !== tag && arguments[0] !== 'stop') return;
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    window.clarity('consentv2',{ad_Storage:'denied', analytics_Storage:'granted'});
+    tag.async = true;
+    tag.referrerPolicy = 'no-referrer';
+    tag.src = 'https://www.clarity.ms/tag/' + clarityProject;
+    document.head.append(tag);
+  }
+
+  function stopReplay(withdrawn) {
+    const active = replayScript;
+    if (active) {
+      replayScript = null;
+      active.remove();
+      // A denied ConsentV2 update alone can restart cookieless recording. Stop
+      // first, discard any pending grant and unload this document on withdrawal.
+      try {
+        if (Array.isArray(window.clarity?.q)) window.clarity.q.length = 0;
+        window.clarity?.('stop');
+        if (withdrawn) window.clarity?.('consentv2',{ad_Storage:'denied', analytics_Storage:'denied'});
+      } catch {}
+    }
+    if (withdrawn) {
+      eraseReplayData();
+      if (active && !suspended) location.reload();
+    }
+  }
+
+  // Stop before the dialog opens. Never resume after it was used on this page.
+  function protectInputs(event) {
+    if (!event.target.closest?.('[data-ay-callback],#ay-callback')) return;
+    suspended = true;
+    stopReplay(false);
+  }
+  for (const name of ['click','focusin','beforeinput']) window.addEventListener(name, protectInputs, true);
+  for (const name of ['hashchange','popstate']) {
+    window.addEventListener(name, () => {
+      if (replayScript && !cleanAddress(new URL(location.href))) {
+        suspended = true;
+        stopReplay(false);
+      }
+    }, true);
+  }
+  document.querySelector('#ay-callback')?.setAttribute('data-clarity-mask','true');
+
   const button = document.createElement('button');
   button.type = 'button';
   button.dataset.ayCookies = '';
@@ -199,11 +321,45 @@
   panel.id = 'ay-cookie-panel';
   panel.hidden = true;
   panel.setAttribute('aria-labelledby','ay-cookie-title');
-  panel.innerHTML = '<strong id="ay-cookie-title">Analytics cookies</strong>' +
-    '<button type="button" data-close aria-label="Close cookie settings">×</button>' +
-    '<p>May we use Google Analytics and save how you found us to see which visits lead to enquiries? Change your choice in Cookie settings. <a href="/enquiry-privacy.html#cookies">Details</a></p>' +
-    '<div><button type="button" data-choice="no">Reject</button><button type="button" data-choice="yes">Accept</button></div>';
+  panel.setAttribute('data-clarity-mask','true');
+  panel.innerHTML = `<strong id="ay-cookie-title">Optional cookies</strong>
+    <button type="button" data-close aria-label="Close cookie settings">×</button>
+    <p id="ay-cookie-overview">Google Analytics counts visits and enquiries. Microsoft Clarity session replay is off unless you choose it separately. <a href="/enquiry-privacy.html#cookies">Details</a></p>
+    <p id="ay-cookie-current" hidden></p>
+    <button type="button" data-customise aria-expanded="false" aria-controls="ay-options">Choose separately</button>
+    <fieldset id="ay-options" hidden>
+      <legend>Choose either, both or neither</legend>
+      <label><input type="checkbox" id="ay-google" autocomplete="off"><span><b>Google Analytics</b>Measure visits, sources, contact clicks and successful enquiries.</span></label>
+      <label><input type="checkbox" id="ay-replay" autocomplete="off"><span><b>Microsoft Clarity session replay</b>Replay masked clicks, movement and scrolling on selected pages to improve the site. We deny ad storage.</span></label>
+      <p>Change your mind in Cookie settings. <a href="/enquiry-privacy.html#cookies">How we use cookies</a></p>
+    </fieldset>
+    <div><button type="button" data-choice="no">Reject all</button><button type="button" data-choice="yes">Google only</button></div>`;
   document.body.append(panel);
+  const overview = panel.querySelector('#ay-cookie-overview');
+  const current = panel.querySelector('#ay-cookie-current');
+  const customise = panel.querySelector('[data-customise]');
+  const options = panel.querySelector('#ay-options');
+  const google = panel.querySelector('#ay-google');
+  const replay = panel.querySelector('#ay-replay');
+  const save = panel.querySelector('[data-choice="yes"]');
+  if (!replayAvailable) {
+    overview.innerHTML = 'Google Analytics counts visits and enquiries. Change your mind in Cookie settings. <a href="/enquiry-privacy.html#cookies">Details</a>';
+  }
+  function setOptions(expanded) {
+    overview.hidden = expanded;
+    current.hidden = !choice || expanded;
+    current.textContent = 'Google ' + (allowed() ? 'on' : 'off') +
+      (replayAvailable ? ' · Replay ' + (replayChoice(choice) ? 'on' : 'off') : '');
+    options.hidden = !expanded;
+    customise.hidden = expanded || !replayAvailable;
+    customise.setAttribute('aria-expanded',String(expanded));
+    google.checked = allowed();
+    replay.checked = replayChoice(choice);
+    save.textContent = expanded ? 'Save choices' : replayAvailable ? 'Google only' : 'Allow Google';
+    panel.scrollTop = 0;
+    if (expanded) google.focus({preventScroll:true});
+  }
+  customise.addEventListener('click', () => setOptions(true));
   function show(open) {
     // Keep the first prompt clear of small-screen contact buttons. Settings
     // opened deliberately always stay in view, even at the foot of the page.
@@ -216,7 +372,7 @@
       item.setAttribute('aria-expanded',String(open));
     }
     if (open) {
-      panel.querySelector('strong').textContent = 'Analytics cookies' + (choice ? (allowed() ? ' are on' : ' are off') : '');
+      setOptions(false);
       if (opener) panel.querySelector('[data-choice]').focus({preventScroll:true});
     } else {
       opener?.focus({preventScroll:true});
@@ -237,7 +393,12 @@
   }
   function apply(next) {
     clearTimeout(timer);
-    if (choice?.yes || next?.yes === false) stopAnalytics();
+    const analyticsRunning = allowed() && next?.yes;
+    if (!analyticsRunning && (choice?.yes || next?.yes === false)) stopAnalytics();
+    if (analyticsRunning && validUntil > Date.now() && source.utm_source) {
+      // Changing only replay must not break an existing, unexpired Google visit.
+      try { sessionStorage.setItem(session, JSON.stringify({tags:source, until:validUntil, choice:next.at})); } catch {}
+    }
     choice = next;
     if (choice) {
       const check = () => {
@@ -252,7 +413,7 @@
           timer = setTimeout(check, Math.min(left, validUntil ? validUntil - Date.now() : 86400000));
         }
       };
-      if (allowed()) {
+      if (allowed() && !analyticsRunning) {
         const referrer = startVisit();
         decorate();
         try { startAnalytics(referrer); } catch { /* Booking and contact always work. */ }
@@ -260,10 +421,13 @@
       check();
     }
     show(!choice);
+    if (replayChoice(choice)) {
+      try { startReplay(); } catch { /* Third-party outages never block contact. */ }
+    } else stopReplay(true);
   }
   function refresh() {
     const saved = restore();
-    if (choice?.at !== saved?.at || choice?.yes !== saved?.yes) apply(saved);
+    if (choice?.at !== saved?.at || choice?.yes !== saved?.yes || replayChoice(choice) !== replayChoice(saved)) apply(saved);
     else decorate();
   }
 
@@ -273,9 +437,22 @@
     if (target.matches('[data-ay-cookies]')) { opener = target; show(true); return; }
     if (panel.contains(target) && target.matches('[data-close]')) { show(false); return; }
     if (panel.contains(target) && target.hasAttribute('data-choice')) {
-      const next = {yes:target.dataset.choice === 'yes', at:Date.now()};
-      if (next.yes === choice?.yes) { show(false); return; }
-      try { localStorage.setItem(preference, JSON.stringify(next)); } catch {}
+      const positive = target.dataset.choice === 'yes';
+      const next = {
+        yes:positive && (options.hidden || google.checked),
+        replay:positive && replayAvailable && !options.hidden && replay.checked,
+        replayVersion:1, at:Date.now()
+      };
+      if (choice && next.yes === choice.yes && next.replay === replayChoice(choice)) {
+        if (!next.replay) eraseReplayData();
+        show(false);
+        return;
+      }
+      try { localStorage.setItem(preference, JSON.stringify(next)); }
+      catch {
+        // When persistence fails an old saved grant must not be restored.
+        try { localStorage.removeItem(preference); } catch {}
+      }
       apply(next);
       return;
     }
@@ -296,5 +473,8 @@
     if (event.key === preference || event.key === null) refresh();
   });
   window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && replayScript) refresh();
+  });
   apply(restore());
 })();

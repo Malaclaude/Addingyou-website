@@ -20,7 +20,41 @@
   letter-spacing:-.015em;
   color-scheme:light;
 }
-#ay-cookie-panel[hidden] {display:none}
+#ay-cookie-panel[hidden], #ay-cookie-panel [hidden] {display:none}
+#ay-cookie-panel #ay-cookie-overview {margin-bottom:0}
+#ay-cookie-panel #ay-cookie-current {margin-bottom:0; font-weight:700}
+#ay-cookie-panel [data-customise] {
+  color:#2255b6;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  margin-bottom:2px;
+}
+#ay-cookie-panel #ay-options {border:0;padding:0;margin:8px 0 0;min-width:0}
+#ay-cookie-panel legend {padding:0;color:#273349;font:inherit}
+#ay-cookie-panel label {
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  margin:0;
+  padding:10px 0;
+  color:#273349;
+  text-align:left;
+  font:inherit;
+  letter-spacing:inherit;
+  cursor:pointer;
+}
+#ay-cookie-panel label + label {border-top:1px solid #08152e24}
+#ay-cookie-panel label b {display:block;color:#08152e;font-weight:800;margin-bottom:2px}
+#ay-cookie-panel input[type=checkbox] {
+  flex:none;
+  appearance:auto;
+  margin:1px 0 0;
+  width:20px;
+  height:20px;
+  accent-color:#153662;
+  cursor:pointer;
+}
+#ay-cookie-panel #ay-cookie-overview:has(~ [data-customise][hidden]) {margin-bottom:12px}
 #ay-cookie-panel strong {font-size:16px; font-weight:800}
 #ay-cookie-panel p {margin:6px 0 14px; color:#273349; font:inherit; letter-spacing:inherit}
 #ay-cookie-panel a {font:inherit; color:#2255b6; text-decoration:underline; text-underline-offset:2px}
